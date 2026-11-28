@@ -2619,6 +2619,14 @@
           "sectionId": "section-001"
         },
         {
+          "title": "论国家",
+          "year": "1919",
+          "sortYear": 1919,
+          "bookId": "lenin-selected",
+          "sectionId": "section-168",
+          "recommendation": "在斯维尔德洛夫大学的讲演，通俗阐述国家的起源、阶级本质与演变。"
+        },
+        {
           "title": "共产主义运动中的“左派”幼稚病",
           "year": "1920",
           "bookId": "zuopai-text",
