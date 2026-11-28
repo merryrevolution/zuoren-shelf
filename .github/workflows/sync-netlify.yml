@@ -1,0 +1,16 @@
+name: Legacy Netlify import disabled
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  disabled:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Prevent stale site overwrite
+        run: |
+          echo "Netlify import is retired. Publish scoped changes from the current GitHub main."
+          exit 1
