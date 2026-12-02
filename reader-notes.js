@@ -5,6 +5,10 @@
     'jintui-text': { 'section-026': false, 'section-027': true }
   };
   const noteContainers = 'aside.footnote, aside.ocr-notes, details.book-notes';
+  const inlineBlockSelector = 'p, li, blockquote, dd';
+  const inlineSkipSelector = `${noteContainers}, button, a, sup, sub, code, pre, math`;
+  const inlinePrefixPattern = /([（(【\[])((?:中文版|俄文版|英文版|德文版|法文版|编者|译者|作者|原|校者|出版者|编委|中译者|译|编)?注)[：:]/;
+  const trailingNoteSuffix = /(?:——|--|—)\s*((?:中文版|俄文版|英文版|德文版|法文版|编者|译者|作者|原|校者|出版者|编委|中译者|译|编)?注)$/;
   const noteHeading = /^(?:原作)?(?:注释|原注|译注|编者注)[：:]?$/;
   const markerPattern = /^\s*([①-⑳]|[［\[]?原注\s*[0-9０-９]+[］\]]?|[［\[（(【][0-9０-９]+[］\]）)】]|[0-9０-９]{1,3}(?=\s|[、．:：《“「\u3400-\u9fff]|\.(?![0-9０-９]))|[*†‡])(?:[、.．:：]\s*)?\s*/;
   let epoch = 0;
@@ -242,6 +246,283 @@
       body.querySelectorAll('summary').forEach((summary) => summary.remove());
       if (!body.textContent.trim()) container.remove();
     });
+    extractPrefixInlineNotes(target);
+    extractTrailingInlineNotes(target);
+  }
+
+  function escapeText(value) {
+    return String(value).replace(/[&<>]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[char]));
+  }
+
+  function delimiterMatcher(openChar) {
+    if (openChar === '（' || openChar === '(') {
+      return { isOpen: (ch) => ch === '（' || ch === '(', isClose: (ch) => ch === '）' || ch === ')' };
+    }
+    if (openChar === '【') return { isOpen: (ch) => ch === '【', isClose: (ch) => ch === '】' };
+    return { isOpen: (ch) => ch === '[', isClose: (ch) => ch === ']' };
+  }
+
+  function eligibleTextNodes(root, excludeBlocks = false) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const list = [];
+    let current;
+    while ((current = walker.nextNode())) {
+      const parent = current.parentElement;
+      if (!parent || parent.closest(inlineSkipSelector)) continue;
+      if (excludeBlocks && parent.closest(`${inlineBlockSelector}, h1, h2, h3, h4, h5, h6`)) continue;
+      if (current.nodeValue) list.push(current);
+    }
+    return list;
+  }
+
+  function inlineButtonLabel(qualifier) {
+    return `[${qualifier}]`;
+  }
+
+  function formatInlineHtml(innerHtml, qualifier, includeQualifier) {
+    const chunks = String(innerHtml).split(/<br\s*\/?>/i);
+    const paragraphs = [];
+    chunks.forEach((chunk) => {
+      const clean = safeHtml(chunk).trim();
+      if (!clean) return;
+      const prefix = includeQualifier && paragraphs.length === 0 && qualifier !== '注'
+        ? `<strong>${escapeText(qualifier)}：</strong>` : '';
+      paragraphs.push(`<p>${prefix}${clean}</p>`);
+    });
+    return paragraphs.join('');
+  }
+
+  function findClosingPoint(nodes, startIndex, startOffset, matcher, initialDepth = 1, maxChars = Infinity) {
+    let depth = initialDepth;
+    let scanned = 0;
+    for (let i = startIndex; i < nodes.length; i++) {
+      const text = nodes[i].nodeValue;
+      const begin = i === startIndex ? startOffset : 0;
+      for (let pos = begin; pos < text.length; pos++) {
+        if (++scanned > maxChars) return { node: null, offset: -1, depth };
+        const ch = text[pos];
+        if (matcher.isOpen(ch)) depth++;
+        else if (matcher.isClose(ch)) {
+          depth--;
+          if (depth === 0) return { node: nodes[i], offset: pos, depth: 0 };
+        }
+      }
+    }
+    return { node: null, offset: -1, depth };
+  }
+
+  function advanceStartIndex(nodes, cursorNode, cursorOffset, scope) {
+    if (!cursorNode) return { startIndex: 0, startOffset: 0 };
+    if (cursorNode.nodeType === Node.TEXT_NODE && cursorNode.isConnected && scope.contains(cursorNode)) {
+      return { startIndex: nodes.indexOf(cursorNode), startOffset: cursorOffset };
+    }
+    const nextIndex = nodes.findIndex((n) => Boolean(cursorNode.compareDocumentPosition(n) & Node.DOCUMENT_POSITION_FOLLOWING));
+    return { startIndex: nextIndex, startOffset: 0 };
+  }
+
+  function scanPrefixInScope(scope, excludeBlocks, allowMultiP) {
+    let cursorNode = null;
+    let cursorOffset = 0;
+    let guard = 0;
+    while (guard++ < 300) {
+      const nodes = eligibleTextNodes(scope, excludeBlocks);
+      const { startIndex, startOffset } = advanceStartIndex(nodes, cursorNode, cursorOffset, scope);
+      if (startIndex < 0) break;
+
+      let matchNodeIndex = -1;
+      let match = null;
+      for (let i = startIndex; i < nodes.length; i++) {
+        const offset = i === startIndex ? startOffset : 0;
+        const found = nodes[i].nodeValue.slice(offset).match(inlinePrefixPattern);
+        if (found) {
+          matchNodeIndex = i;
+          match = { index: offset + found.index, full: found[0], open: found[1], qualifier: found[2] };
+          break;
+        }
+      }
+      if (!match) break;
+
+      const startNode = nodes[matchNodeIndex];
+      const contentStart = match.index + match.full.length;
+      const matcher = delimiterMatcher(match.open);
+      const sameScopeEnd = findClosingPoint(nodes, matchNodeIndex, contentStart, matcher, 1, allowMultiP ? Infinity : 12000);
+
+      if (sameScopeEnd.depth === 0) {
+        const contentRange = document.createRange();
+        contentRange.setStart(startNode, contentStart);
+        contentRange.setEnd(sameScopeEnd.node, sameScopeEnd.offset);
+        const temp = document.createElement('div');
+        temp.append(contentRange.cloneContents());
+        const noteHtml = formatInlineHtml(temp.innerHTML, match.qualifier, true);
+        if (!noteHtml) {
+          cursorNode = startNode;
+          cursorOffset = contentStart;
+          continue;
+        }
+        const fullRange = document.createRange();
+        fullRange.setStart(startNode, match.index);
+        fullRange.setEnd(sameScopeEnd.node, sameScopeEnd.offset + 1);
+        fullRange.deleteContents();
+        const trigger = button(inlineButtonLabel(match.qualifier), { html: noteHtml });
+        fullRange.insertNode(trigger);
+        cursorNode = trigger;
+        cursorOffset = 0;
+        continue;
+      }
+
+      let endBlock = null;
+      let endPoint = null;
+      const middleBlocks = [];
+      if (allowMultiP && scope.tagName === 'P') {
+        let depth = sameScopeEnd.depth;
+        let totalChars = scope.textContent.length;
+        let sibling = scope.nextElementSibling;
+        let steps = 0;
+        while (sibling && sibling.tagName === 'P' && !sibling.matches(noteContainers) && steps < 16 && totalChars < 12000) {
+          totalChars += sibling.textContent.length;
+          const sibNodes = eligibleTextNodes(sibling, false);
+          const res = findClosingPoint(sibNodes, 0, 0, matcher, depth);
+          if (res.depth === 0) {
+            endBlock = sibling;
+            endPoint = res;
+            break;
+          }
+          depth = res.depth;
+          middleBlocks.push(sibling);
+          sibling = sibling.nextElementSibling;
+          steps++;
+        }
+      }
+
+      if (!endBlock || !endPoint) {
+        cursorNode = startNode;
+        cursorOffset = contentStart;
+        continue;
+      }
+
+      const tailRange = document.createRange();
+      tailRange.setStart(startNode, contentStart);
+      tailRange.setEnd(scope, scope.childNodes.length);
+      const tailDiv = document.createElement('div');
+      tailDiv.append(tailRange.cloneContents());
+
+      const headRange = document.createRange();
+      headRange.setStart(endBlock, 0);
+      headRange.setEnd(endPoint.node, endPoint.offset);
+      const headDiv = document.createElement('div');
+      headDiv.append(headRange.cloneContents());
+
+      const rawSegments = [tailDiv.innerHTML, ...middleBlocks.map((el) => el.innerHTML), headDiv.innerHTML];
+      const paragraphs = [];
+      rawSegments.forEach((raw) => {
+        const pHtml = formatInlineHtml(raw, match.qualifier, paragraphs.length === 0);
+        if (pHtml) paragraphs.push(pHtml);
+      });
+      if (!paragraphs.length) {
+        cursorNode = startNode;
+        cursorOffset = contentStart;
+        continue;
+      }
+
+      const afterRange = document.createRange();
+      afterRange.setStart(endPoint.node, endPoint.offset + 1);
+      afterRange.setEnd(endBlock, endBlock.childNodes.length);
+      const trailingFragment = afterRange.extractContents();
+
+      const removeTail = document.createRange();
+      removeTail.setStart(startNode, match.index);
+      removeTail.setEnd(scope, scope.childNodes.length);
+      removeTail.deleteContents();
+
+      const trigger = button(inlineButtonLabel(match.qualifier), { html: paragraphs.join('') });
+      scope.append(trigger, trailingFragment);
+      middleBlocks.forEach((el) => el.remove());
+      endBlock.remove();
+      cursorNode = trigger;
+      cursorOffset = 0;
+    }
+  }
+
+  function extractPrefixInlineNotes(target) {
+    const blocks = Array.from(target.querySelectorAll(inlineBlockSelector));
+    for (const startBlock of blocks) {
+      if (!startBlock.isConnected || startBlock.closest(`${noteContainers}, code, pre, math`)) continue;
+      scanPrefixInScope(startBlock, false, true);
+    }
+    // Also cover bare / <br>-separated prose outside <p>/<li>/<blockquote>/<dd>.
+    scanPrefixInScope(target, true, false);
+  }
+
+  function hasBreakBetween(prevNode, nextNode) {
+    const range = document.createRange();
+    range.setStartAfter(prevNode);
+    range.setEndBefore(nextNode);
+    return Boolean(range.cloneContents().querySelector('br, hr, p, div, section, blockquote, li, h1, h2, h3, h4, h5, h6'));
+  }
+
+  function scanTrailingInScope(scope, excludeBlocks) {
+    let cursorNode = null;
+    let cursorOffset = 0;
+    let guard = 0;
+    while (guard++ < 300) {
+      const nodes = eligibleTextNodes(scope, excludeBlocks);
+      const { startIndex, startOffset } = advanceStartIndex(nodes, cursorNode, cursorOffset, scope);
+      if (startIndex < 0) break;
+
+      const stack = [];
+      let matched = null;
+      for (let i = startIndex; i < nodes.length && !matched; i++) {
+        if (i > startIndex && excludeBlocks && hasBreakBetween(nodes[i - 1], nodes[i])) {
+          stack.length = 0;
+        }
+        const text = nodes[i].nodeValue;
+        const begin = i === startIndex ? startOffset : 0;
+        for (let pos = begin; pos < text.length; pos++) {
+          const ch = text[pos];
+          if (ch === '（' || ch === '(') {
+            stack.push({ node: nodes[i], offset: pos });
+          } else if ((ch === '）' || ch === ')') && stack.length) {
+            const opener = stack.pop();
+            if (stack.length === 0) {
+              const innerRange = document.createRange();
+              innerRange.setStart(opener.node, opener.offset + 1);
+              innerRange.setEnd(nodes[i], pos);
+              const innerText = innerRange.toString().trim();
+              const suffixMatch = innerText.length >= 4 && innerText.length <= 800 && innerText.match(trailingNoteSuffix);
+              if (suffixMatch) {
+                const temp = document.createElement('div');
+                temp.append(innerRange.cloneContents());
+                if (!temp.querySelector(inlineSkipSelector)) {
+                  const noteHtml = formatInlineHtml(temp.innerHTML, suffixMatch[1], false);
+                  if (noteHtml) {
+                    matched = { opener, closeNode: nodes[i], closeOffset: pos, qualifier: suffixMatch[1], noteHtml };
+                    break;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+      if (!matched) break;
+      const fullRange = document.createRange();
+      fullRange.setStart(matched.opener.node, matched.opener.offset);
+      fullRange.setEnd(matched.closeNode, matched.closeOffset + 1);
+      fullRange.deleteContents();
+      const trigger = button(inlineButtonLabel(matched.qualifier), { html: matched.noteHtml });
+      fullRange.insertNode(trigger);
+      cursorNode = trigger;
+      cursorOffset = 0;
+    }
+  }
+
+  function extractTrailingInlineNotes(target) {
+    const blocks = Array.from(target.querySelectorAll(inlineBlockSelector));
+    for (const block of blocks) {
+      if (!block.isConnected || block.closest(`${noteContainers}, code, pre, math`)) continue;
+      scanTrailingInScope(block, false);
+    }
+    scanTrailingInScope(target, true);
   }
 
   document.addEventListener('pointerdown', (event) => {
