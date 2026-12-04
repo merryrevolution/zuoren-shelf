@@ -47,10 +47,17 @@
   const desktopNextChapter = document.querySelector('#next-button');
   const desktopShareButton = document.querySelector('#desktop-share-button');
   const mobileShareButton = document.querySelector('#mobile-share-button');
+  const desktopDownloadButton = document.querySelector('#desktop-download-button');
+  const mobileDownloadButton = document.querySelector('#mobile-download-button');
   const shareStatus = document.querySelector('#share-status');
   const shareDialog = document.querySelector('#share-dialog');
   const shareUrlInput = document.querySelector('#share-url');
   const shareCopyRetry = document.querySelector('#share-copy-retry');
+  const downloadDialog = document.querySelector('#download-dialog');
+  const downloadDialogTitle = document.querySelector('#download-dialog-title');
+  const downloadDialogMeta = document.querySelector('#download-dialog-meta');
+  const downloadDialogList = document.querySelector('#download-dialog-list');
+  const downloadDialogNote = document.querySelector('#download-dialog-note');
   const routeNotice = document.querySelector('#route-notice');
   const modeQuery = window.matchMedia('(max-width: 700px)');
   const colorQuery = window.matchMedia('(prefers-color-scheme: dark)');
@@ -72,6 +79,7 @@
 
   let books = [];
   let authorIndex = [];
+  let downloadManifest = {};
   let activeAuthor = null;
   let activeCategory = 'all';
   let currentBook = null;
@@ -392,11 +400,15 @@
   }
 
   async function loadBooks() {
-    const response = await fetch('book-index.json', { cache: 'no-store' });
+    const [response, manifest] = await Promise.all([
+      fetch('book-index.json', { cache: 'no-store' }),
+      fetch('downloads-manifest.json', { cache: 'no-store' }).then((res) => (res.ok ? res.json() : null)).catch(() => null)
+    ]);
     if (!response.ok) throw new Error('books unavailable');
     const data = await response.json();
     books = data.books || [];
     authorIndex = Array.isArray(data.authorIndex) ? data.authorIndex : [];
+    downloadManifest = manifest?.books && typeof manifest.books === 'object' ? manifest.books : {};
     renderCategoryFilters();
     applyLocation({ initial: true });
   }
@@ -428,14 +440,38 @@
       .sort((a, b) => Number(Boolean(b.saved)) - Number(Boolean(a.saved)) || a.index - b.index);
   }
 
+  function formatFileSize(bytes) {
+    if (!Number.isFinite(bytes) || bytes <= 0) return '';
+    if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  }
+
+  function sanitizeFilename(name) {
+    return String(name || 'book').replace(/[\\/:*?"<>|]/g, (c) => ({
+      '\\': '＼', '/': '／', ':': '：', '*': '＊', '?': '？', '"': '＂', '<': '＜', '>': '＞', '|': '｜'
+    }[c])).trim() || 'book';
+  }
+
+  function bookHasDownload(book) {
+    if (!book) return false;
+    return (Array.isArray(downloadManifest[book.id]) && downloadManifest[book.id].length > 0) || book.type !== 'scan';
+  }
+
   function renderBookCards(target, items) {
     target.innerHTML = items.length ? items.map(({ book, index, saved }) => {
-      return `<article class="book-card ${saved ? 'ready' : ''}"><div class="book-face"><h2>${escapeText(book.title)}</h2><p class="book-byline">${escapeText(book.author)}</p></div><div class="book-foot"><a class="open-button" href="${escapeText(bookReaderUrl(book))}" data-book="${index}" aria-label="${saved ? '继续阅读' : '开始阅读'}《${escapeText(book.title)}》">${saved ? '继续阅读' : '开始阅读'}</a></div></article>`;
+      const downloadBtn = bookHasDownload(book)
+        ? `<button class="download-button" type="button" data-download-book="${escapeText(book.id)}" aria-label="下载《${escapeText(book.title)}》">下载</button>`
+        : '';
+      return `<article class="book-card ${saved ? 'ready' : ''}"><div class="book-face"><h2>${escapeText(book.title)}</h2><p class="book-byline">${escapeText(book.author)}</p></div><div class="book-foot">${downloadBtn}<a class="open-button" href="${escapeText(bookReaderUrl(book))}" data-book="${index}" aria-label="${saved ? '继续阅读' : '开始阅读'}《${escapeText(book.title)}》">${saved ? '继续阅读' : '开始阅读'}</a></div></article>`;
     }).join('') : '';
     target.querySelectorAll('[data-book]').forEach((link) => link.addEventListener('click', (event) => {
       if (!shouldInterceptLink(event)) return;
       event.preventDefault();
       openReader(Number(link.dataset.book));
+    }));
+    target.querySelectorAll('[data-download-book]').forEach((button) => button.addEventListener('click', () => {
+      const book = books.find((item) => item.id === button.dataset.downloadBook);
+      if (book) openDownloadDialog(book);
     }));
   }
 
@@ -718,6 +754,9 @@
     desktopNextChapter.disabled = visibleTotal === 0 || position === visibleTotal - 1;
     desktopShareButton.disabled = visibleTotal === 0;
     mobileShareButton.disabled = visibleTotal === 0;
+    const canDownload = bookHasDownload(currentBook);
+    desktopDownloadButton.hidden = !canDownload;
+    mobileDownloadButton.hidden = !canDownload;
   }
 
   function syncSectionMeta() {
@@ -929,12 +968,12 @@
     window.scrollTo({ top, behavior: 'instant' });
   }
 
-  function sectionCacheKey(section) { return `${currentBook.id}:${section.id}`; }
+  function sectionCacheKey(section, book = currentBook) { return `${book.id}:${section.id}`; }
 
-  async function getSectionHtml(section) {
-    const key = sectionCacheKey(section);
+  async function getSectionHtml(section, book = currentBook) {
+    const key = sectionCacheKey(section, book);
     if (!sectionCache.has(key)) {
-      const response = await fetch(`${currentBook.sectionPath}/${encodeURIComponent(section.id)}.json`, { cache: 'no-store' });
+      const response = await fetch(`${book.sectionPath}/${encodeURIComponent(section.id)}.json`, { cache: 'no-store' });
       if (!response.ok) throw new Error('section unavailable');
       const data = await response.json();
       sectionCache.set(key, data.html);
@@ -1160,6 +1199,154 @@
     shelf.querySelector(`[data-book="${bookIndex}"]`)?.focus({ preventScroll: true });
   }
 
+  function htmlToMarkdown(html) {
+    const root = document.createElement('div');
+    root.innerHTML = html;
+    root.querySelectorAll('.page-marker').forEach((el) => el.remove());
+    const inlineText = (node) => {
+      if (node.nodeType === Node.TEXT_NODE) return node.textContent;
+      if (node.nodeType !== Node.ELEMENT_NODE) return '';
+      const tag = node.tagName.toLowerCase();
+      if (tag === 'br') return '\n';
+      if (tag === 'img') {
+        const src = node.getAttribute('src') || '';
+        const alt = node.getAttribute('alt') || '';
+        return src ? `![${alt}](${src})` : '';
+      }
+      const inner = Array.from(node.childNodes).map(inlineText).join('');
+      if (tag === 'sup') return inner ? `^(${inner})` : '';
+      if (tag === 'strong' || tag === 'b') return inner ? `**${inner}**` : '';
+      if (tag === 'em' || tag === 'i') return inner ? `*${inner}*` : '';
+      return inner;
+    };
+    const blocks = [];
+    const walkBlock = (node) => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const t = node.textContent.trim();
+        if (t) blocks.push(t);
+        return;
+      }
+      if (node.nodeType !== Node.ELEMENT_NODE) return;
+      const tag = node.tagName.toLowerCase();
+      if (/^h[1-6]$/.test(tag)) {
+        const level = Number(tag.slice(1));
+        const text = inlineText(node).trim();
+        if (text) blocks.push(`${'#'.repeat(Math.min(6, level + 1))} ${text}`);
+        return;
+      }
+      if (tag === 'blockquote') {
+        const lines = inlineText(node).trim().split(/\n+/).map((l) => `> ${l.trim()}`).join('\n');
+        if (lines) blocks.push(lines);
+        return;
+      }
+      if (tag === 'ul' || tag === 'ol') {
+        const items = Array.from(node.children).map((li, i) => {
+          const prefix = tag === 'ol' ? `${i + 1}. ` : '- ';
+          return prefix + inlineText(li).trim();
+        }).filter(Boolean).join('\n');
+        if (items) blocks.push(items);
+        return;
+      }
+      if (tag === 'p' || tag === 'li' || tag === 'figcaption') {
+        const text = inlineText(node).trim();
+        if (text) blocks.push(text);
+        return;
+      }
+      if (tag === 'section' || tag === 'div' || tag === 'article' || tag === 'figure' || tag === 'aside' || tag === 'details') {
+        Array.from(node.childNodes).forEach(walkBlock);
+        return;
+      }
+      const fallback = inlineText(node).trim();
+      if (fallback) blocks.push(fallback);
+    };
+    Array.from(root.childNodes).forEach(walkBlock);
+    return blocks.join('\n\n');
+  }
+
+  async function exportBookAsMarkdown(book, button) {
+    const entries = readerSectionEntries(book);
+    if (!entries.length) {
+      downloadDialogNote.textContent = '本书暂无可导出的文本章节。';
+      downloadDialogNote.hidden = false;
+      return;
+    }
+    const prevLabel = button.textContent;
+    button.disabled = true;
+    button.textContent = `正在生成（0 / ${entries.length}）…`;
+    downloadDialogNote.textContent = '正在汇总本书章节，请稍候…';
+    downloadDialogNote.hidden = false;
+    try {
+      const parts = [`# ${book.title}`, `作者/编者：${book.author}`];
+      for (let i = 0; i < entries.length; i++) {
+        const { section } = entries[i];
+        if (i % 10 === 0 || i === entries.length - 1) {
+          button.textContent = `正在生成（${i + 1} / ${entries.length}）…`;
+        }
+        const rawHtml = await getSectionHtml(section, book);
+        const bodyMd = htmlToMarkdown(rawHtml);
+        parts.push(`## ${section.title}\n\n${bodyMd}`);
+      }
+      const filename = `${sanitizeFilename(book.title)}.md`;
+      const blob = new Blob([parts.join('\n\n') + '\n'], { type: 'text/markdown;charset=utf-8' });
+      const blobUrl = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      anchor.href = blobUrl;
+      anchor.download = filename;
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      window.setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
+      downloadDialogNote.textContent = `已生成并开始下载《${filename}》。`;
+    } catch {
+      downloadDialogNote.textContent = '生成 Markdown 失败，请检查网络后重试。';
+    } finally {
+      button.disabled = false;
+      button.textContent = prevLabel;
+    }
+  }
+
+  function openDownloadDialog(book) {
+    if (!book) return;
+    const entries = downloadManifest[book.id];
+    downloadDialogTitle.textContent = `下载《${book.title}》`;
+    downloadDialogMeta.textContent = book.author ? `作者/编者：${book.author}` : '';
+    downloadDialogMeta.hidden = !book.author;
+
+    if (Array.isArray(entries) && entries.length > 0) {
+      downloadDialogList.innerHTML = entries.map((item) => `
+        <div class="download-row">
+          <span class="download-row-label">${escapeText(item.label || '全册')}</span>
+          <div class="download-row-actions">
+            <a class="download-action" href="${escapeText(item.md)}" download="${escapeText(item.mdName)}">Markdown (.md)<span class="download-size">${escapeText(formatFileSize(item.mdSize))}</span></a>
+            <a class="download-action primary" href="${escapeText(item.pdf)}" download="${escapeText(item.pdfName)}">PDF 版<span class="download-size">${escapeText(formatFileSize(item.pdfSize))}</span></a>
+          </div>
+        </div>
+      `).join('');
+      downloadDialogNote.textContent = '使用已通过的本地校对版本，点击即可直接保存到本机。';
+      downloadDialogNote.hidden = false;
+    } else if (book.type !== 'scan') {
+      downloadDialogList.innerHTML = `
+        <div class="download-row">
+          <span class="download-row-label">全书文本</span>
+          <div class="download-row-actions">
+            <button type="button" class="download-action primary" data-generate-md>生成并下载 Markdown (.md)</button>
+          </div>
+        </div>
+      `;
+      downloadDialogNote.textContent = '本书暂未收录已通过的本地 PDF 版，可直接导出书架校对后的 Markdown 文本。';
+      downloadDialogNote.hidden = false;
+      downloadDialogList.querySelector('[data-generate-md]')?.addEventListener('click', (event) => {
+        exportBookAsMarkdown(book, event.currentTarget);
+      });
+    } else {
+      downloadDialogList.innerHTML = '';
+      downloadDialogNote.textContent = '本书暂未提供下载文件。';
+      downloadDialogNote.hidden = false;
+    }
+
+    if (!downloadDialog.open) downloadDialog.showModal();
+  }
+
   function readerShareUrl() {
     if (!currentBook || current < 0) return '';
     const url = new URL(window.location.href);
@@ -1273,7 +1460,20 @@
   mobileBack.addEventListener('click', (event) => { event.stopPropagation(); closeReader(); });
   desktopShareButton.addEventListener('click', copyReaderLink);
   mobileShareButton.addEventListener('click', copyReaderLink);
+  desktopDownloadButton.addEventListener('click', () => { if (currentBook) openDownloadDialog(currentBook); });
+  mobileDownloadButton.addEventListener('click', (event) => { event.stopPropagation(); if (currentBook) openDownloadDialog(currentBook); });
   shareCopyRetry.addEventListener('click', copyReaderLink);
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    const isOutsideDialog = (event, dialog) => {
+      const r = dialog.getBoundingClientRect();
+      return event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom;
+    };
+    document.querySelectorAll('dialog[closedby="any"]').forEach((dialog) => {
+      let pressedOutside = false;
+      dialog.addEventListener('pointerdown', (event) => { pressedOutside = isOutsideDialog(event, dialog); });
+      dialog.addEventListener('pointerup', (event) => { if (pressedOutside && isOutsideDialog(event, dialog)) dialog.close(); });
+    });
+  }
   window.addEventListener('popstate', (event) => {
     if (books.length) applyLocation({ state: event.state });
   });
@@ -1303,7 +1503,7 @@
     if (reader.classList.contains('is-hidden')) return;
     const tocOpen = mobileTocPanel.classList.contains('is-open');
     if (event.key === 'Escape') {
-      if (shareDialog.open) return;
+      if (shareDialog.open || downloadDialog.open) return;
       event.preventDefault();
       if (tocOpen) closeToc();
       else {
