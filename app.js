@@ -1322,8 +1322,8 @@
           </div>
         </div>
       `).join('');
-      downloadDialogNote.textContent = '使用已通过的本地校对版本，点击即可直接保存到本机。';
-      downloadDialogNote.hidden = false;
+      downloadDialogNote.textContent = '';
+      downloadDialogNote.hidden = true;
     } else if (book.type !== 'scan') {
       downloadDialogList.innerHTML = `
         <div class="download-row">
@@ -1333,8 +1333,8 @@
           </div>
         </div>
       `;
-      downloadDialogNote.textContent = '本书暂未收录已通过的本地 PDF 版，可直接导出书架校对后的 Markdown 文本。';
-      downloadDialogNote.hidden = false;
+      downloadDialogNote.textContent = '';
+      downloadDialogNote.hidden = true;
       downloadDialogList.querySelector('[data-generate-md]')?.addEventListener('click', (event) => {
         exportBookAsMarkdown(book, event.currentTarget);
       });
