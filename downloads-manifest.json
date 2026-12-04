@@ -825,6 +825,28 @@
         "pdfName": "论民族自决权.pdf",
         "pdfSize": 1118490
       }
+    ],
+    "leftist-network-security-guide": [
+      {
+        "label": "全册",
+        "md": "downloads/md/leftist-network-security-guide.md",
+        "mdName": "左翼网络工作安全指南.md",
+        "mdSize": 61808,
+        "pdf": "downloads/pdf/leftist-network-security-guide.pdf",
+        "pdfName": "左翼网络工作安全指南.pdf",
+        "pdfSize": 1000460
+      }
+    ],
+    "class-struggle-in-contemporary-china": [
+      {
+        "label": "全册",
+        "md": "downloads/md/class-struggle-in-contemporary-china.md",
+        "mdName": "中国新时代的阶级斗争.md",
+        "mdSize": 771267,
+        "pdf": "downloads/pdf/class-struggle-in-contemporary-china.pdf",
+        "pdfName": "中国新时代的阶级斗争.pdf",
+        "pdfSize": 6861376
+      }
     ]
   }
 }
