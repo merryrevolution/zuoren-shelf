@@ -847,6 +847,28 @@
         "pdfName": "中国新时代的阶级斗争.pdf",
         "pdfSize": 6861376
       }
+    ],
+    "failure-of-charisma": [
+      {
+        "label": "全册",
+        "md": "downloads/md/failure-of-charisma.md",
+        "mdName": "超凡领袖的挫败.md",
+        "mdSize": 607315,
+        "pdf": "downloads/pdf/failure-of-charisma.pdf",
+        "pdfName": "超凡领袖的挫败.pdf",
+        "pdfSize": 4741174
+      }
+    ],
+    "wuhan-cultural-revolution-chronicle": [
+      {
+        "label": "全册",
+        "md": "downloads/md/wuhan-cultural-revolution-chronicle.md",
+        "mdName": "武汉地区文革纪实.md",
+        "mdSize": 2242281,
+        "pdf": "downloads/pdf/wuhan-cultural-revolution-chronicle.pdf",
+        "pdfName": "武汉地区文革纪实.pdf",
+        "pdfSize": 40022613
+      }
     ]
   }
 }

@@ -141,6 +141,8 @@
     'economic-accounting-ownership': 'economics',
     'socialist-political-economy-shanghai-1976': 'economics',
     'ten-questions-soe': 'economics',
+    'failure-of-charisma': 'china',
+    'wuhan-cultural-revolution-chronicle': 'china',
     'stalin-trotsky-bukharin': 'international',
     'stalin-era': 'international', 'transition-to-socialism': 'economics',
     'marx-wage-price-profit': 'classics', 'marx-capital-1': 'classics', 'marx-gotha-critique': 'classics',
