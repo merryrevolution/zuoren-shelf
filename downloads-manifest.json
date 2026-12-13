@@ -869,6 +869,17 @@
         "pdfName": "武汉地区文革纪实.pdf",
         "pdfSize": 40022613
       }
+    ],
+    "tsinghua-kuaidafu": [
+      {
+        "label": "全册",
+        "md": "downloads/md/tsinghua-kuaidafu.md",
+        "mdName": "清华蒯大富.md",
+        "mdSize": 1160288,
+        "pdf": "downloads/pdf/tsinghua-kuaidafu.pdf",
+        "pdfName": "清华蒯大富.pdf",
+        "pdfSize": 15003113
+      }
     ]
   }
 }

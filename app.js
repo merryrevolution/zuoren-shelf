@@ -133,6 +133,7 @@
     'international-movement-course-vol2': 'international', 'international-movement-course-vol3': 'international',
     'international-movement-course-vol4': 'international',
     'huangjin-text': 'literature', 'qibenyu-text': 'literature', 'zhangchunqiao-letters': 'literature',
+    'tsinghua-kuaidafu': 'literature',
     'luxun-text': 'china', 'red-star-over-china': 'literature', 'fanshen': 'literature',
     'shenfan': 'literature', 'great-reversal': 'literature', 'shanghai-morning': 'literature', 'redrock': 'literature',
     'global-monopoly-text': 'economics', 'keynes-china-crisis': 'economics',

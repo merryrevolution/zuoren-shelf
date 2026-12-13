@@ -42473,6 +42473,197 @@
           "level": 0
         }
       ]
+    },
+    {
+      "id": "tsinghua-kuaidafu",
+      "title": "清华蒯大富",
+      "author": "许爱晶 编著",
+      "format": "原印补图精校版 · 36 节",
+      "note": "依据 2011 年初版高清扫描件补齐全部 87 幅彩图与历史照片并逐页校勘，保留完整 26 章正文与前后附录、勒口简介。",
+      "type": "text",
+      "sectionPath": "books/tsinghua-kuaidafu/sections",
+      "sections": [
+        {
+          "id": "section-001",
+          "title": "封面与作者简介",
+          "level": 0
+        },
+        {
+          "id": "section-002",
+          "title": "彩图插页（前）",
+          "level": 0
+        },
+        {
+          "id": "section-003",
+          "title": "导言——毛泽东说蒯大富",
+          "level": 0
+        },
+        {
+          "id": "section-004",
+          "title": "自序——绝版的价值",
+          "level": 0
+        },
+        {
+          "id": "section-005",
+          "title": "第一章 文化革命前蒯大富想当科学家",
+          "level": 0
+        },
+        {
+          "id": "section-006",
+          "title": "第二章 紧跟中央造蒋南翔的反",
+          "level": 0
+        },
+        {
+          "id": "section-007",
+          "title": "第三章 蒯大富质疑工作组",
+          "level": 0
+        },
+        {
+          "id": "section-008",
+          "title": "第四章 被打成反革命关禁闭蒯大富绝食抗议",
+          "level": 0
+        },
+        {
+          "id": "section-009",
+          "title": "第五章 毛泽东返京撤销工作组",
+          "level": 0
+        },
+        {
+          "id": "section-010",
+          "title": "第六章 毛泽东周恩来关心蒯大富",
+          "level": 0
+        },
+        {
+          "id": "section-011",
+          "title": "第七章 毛泽东炮打司令部和红卫兵运动",
+          "level": 0
+        },
+        {
+          "id": "section-012",
+          "title": "第八章 蒯大富拉队伍，王光美、刘少奇忙检查",
+          "level": 0
+        },
+        {
+          "id": "section-013",
+          "title": "第九章 张春桥授意批刘邓",
+          "level": 0
+        },
+        {
+          "id": "section-014",
+          "title": "第十章 “捉鬼队”骗斗王光美",
+          "level": 0
+        },
+        {
+          "id": "section-015",
+          "title": "第十一章 反康生帮王洪文救张春桥",
+          "level": 0
+        },
+        {
+          "id": "section-016",
+          "title": "第十二章 地位变化却难夺校园权",
+          "level": 0
+        },
+        {
+          "id": "section-017",
+          "title": "第十三章 三十万人大会批斗王光美",
+          "level": 0
+        },
+        {
+          "id": "section-018",
+          "title": "第十四章 如此人生巅峰",
+          "level": 0
+        },
+        {
+          "id": "section-019",
+          "title": "第十五章 周恩来东风吹暖花不开",
+          "level": 0
+        },
+        {
+          "id": "section-020",
+          "title": "第十六章 多事之夏",
+          "level": 0
+        },
+        {
+          "id": "section-021",
+          "title": "第十七章 中央领导促北京天地派团结",
+          "level": 0
+        },
+        {
+          "id": "section-022",
+          "title": "第十八章 理论分歧与极端派性纷争",
+          "level": 0
+        },
+        {
+          "id": "section-023",
+          "title": "第十九章 毛泽东派工宣队进清华制止武斗",
+          "level": 0
+        },
+        {
+          "id": "section-024",
+          "title": "第二十章 毛主席召见五大领袖",
+          "level": 0
+        },
+        {
+          "id": "section-025",
+          "title": "第二十一章 被打成“五·一六”，伟人逝世更艰难",
+          "level": 0
+        },
+        {
+          "id": "section-026",
+          "title": "第二十二章 逮捕关押和出庭作证",
+          "level": 0
+        },
+        {
+          "id": "section-027",
+          "title": "第二十三章 判刑发配青海塘格木",
+          "level": 0
+        },
+        {
+          "id": "section-028",
+          "title": "第二十四章 娶妻生女谋发展涉足鲁、京、苏",
+          "level": 0
+        },
+        {
+          "id": "section-029",
+          "title": "第二十五章 深圳致富和“蒯大富现象”",
+          "level": 0
+        },
+        {
+          "id": "section-030",
+          "title": "第二十六章 回归现实走向未来",
+          "level": 0
+        },
+        {
+          "id": "section-031",
+          "title": "附录一 蒯大富刑事判决书",
+          "level": 0
+        },
+        {
+          "id": "section-032",
+          "title": "附录二 蒯大富二审《辩护词》",
+          "level": 0
+        },
+        {
+          "id": "section-033",
+          "title": "参考文献",
+          "level": 0
+        },
+        {
+          "id": "section-034",
+          "title": "后记",
+          "level": 0
+        },
+        {
+          "id": "section-035",
+          "title": "彩图插页（后）",
+          "level": 0
+        },
+        {
+          "id": "section-036",
+          "title": "内容提要",
+          "level": 0
+        }
+      ]
     }
   ]
 }
