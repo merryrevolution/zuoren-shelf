@@ -106,11 +106,13 @@
 
   const categories = [
     { id: 'all', label: '全部' },
-    { id: 'classics', label: '马克思主义理论与经典' },
-    { id: 'china', label: '中国史与革命' },
+    { id: 'classics', label: '经典与理论' },
+    { id: 'china', label: '中国革命与党史' },
+    { id: 'wenge', label: '文革史与亲历' },
     { id: 'international', label: '国际共运史' },
-    { id: 'literature', label: '文学、回忆录与亲历记录' },
-    { id: 'economics', label: '政治经济与阶级关系' }
+    { id: 'economics', label: '政治经济与现实' },
+    { id: 'practice', label: '组织与工作方法' },
+    { id: 'literature', label: '革命文学与纪实' }
   ];
   window.bookCategoryById = Object.freeze({
     'howto': 'classics', 'jintui-text': 'classics', 'zuopai-text': 'classics', 'lenin-selected': 'classics',
@@ -118,38 +120,31 @@
     'state-and-revolution': 'classics', 'manifesto': 'classics', 'german-ideology': 'classics',
     'class-struggles-france': 'classics', 'eighteenth-brumaire': 'classics', 'civil-war': 'classics',
     'ludwig-feuerbach': 'classics', 'anti-duhring': 'classics', 'british-working-class': 'classics',
-    'branch-secretary-work-experience': 'china',
-    'party-branch-fortress': 'china',
-    'leftist-network-security-guide': 'china',
-    'bloodfire': 'china', 'maodazhuan-text': 'china', 'mao-selected': 'china',
-    'great-retreat': 'china', 'bettelheim-industrial-organization': 'china', 'obtain-authority': 'china',
-    'long-revolution': 'china',
-    'wenge-history': 'china', 'republic-course': 'china', 'two-routes-course': 'china',
-    'ccp-history-course-upper': 'china', 'ccp-history-course-lower': 'china',
-    'history': 'international', 'bolshevik-text': 'international', 'soviet-party-history-vol1': 'international',
-    'soviet-party-history-vol2': 'international', 'russian-workers': 'international',
-    'route-dispute': 'international',
-    'german-revolution-1878-1919': 'international', 'international-movement-course-vol1': 'international',
-    'international-movement-course-vol2': 'international', 'international-movement-course-vol3': 'international',
-    'international-movement-course-vol4': 'international',
-    'huangjin-text': 'literature', 'qibenyu-text': 'literature', 'zhangchunqiao-letters': 'literature',
-    'tsinghua-kuaidafu': 'literature',
-    'luxun-text': 'china', 'red-star-over-china': 'literature', 'fanshen': 'literature',
-    'shenfan': 'literature', 'great-reversal': 'literature', 'shanghai-morning': 'literature', 'redrock': 'literature',
-    'global-monopoly-text': 'economics', 'keynes-china-crisis': 'economics',
-    'political-economy-introduction': 'economics', 'new-workers-class-struggle': 'economics',
-    'workers-revolutionary-philosophy-history': 'classics', 'class-struggle-in-contemporary-china': 'economics',
-    'economic-accounting-ownership': 'economics',
-    'socialist-political-economy-shanghai-1976': 'economics',
-    'ten-questions-soe': 'economics',
-    'failure-of-charisma': 'china',
-    'wuhan-cultural-revolution-chronicle': 'china',
-    'stalin-trotsky-bukharin': 'international',
-    'stalin-era': 'international', 'transition-to-socialism': 'economics',
+    'workers-revolutionary-philosophy-history': 'classics',
     'marx-wage-price-profit': 'classics', 'marx-capital-1': 'classics', 'marx-gotha-critique': 'classics',
     'engels-principles': 'classics', 'engels-authority': 'classics', 'engels-socialism': 'classics', 'engels-family-origin': 'classics',
     'lenin-two-tactics': 'classics', 'lenin-three-sources': 'classics', 'lenin-april-theses': 'classics', 'lenin-kautsky': 'classics',
-    'stalin-anarchism-socialism': 'international', 'stalin-national-question': 'international', 'stalin-foundations': 'international', 'stalin-linguistics': 'international'
+    'stalin-anarchism-socialism': 'classics', 'stalin-national-question': 'classics', 'stalin-foundations': 'classics', 'stalin-linguistics': 'classics',
+    'mao-selected': 'classics',
+    'bloodfire': 'china', 'maodazhuan-text': 'china', 'republic-course': 'china', 'luxun-text': 'china',
+    'two-routes-course': 'china', 'ccp-history-course-upper': 'china', 'ccp-history-course-lower': 'china',
+    'wenge-history': 'wenge', 'failure-of-charisma': 'wenge', 'wuhan-cultural-revolution-chronicle': 'wenge',
+    'bettelheim-industrial-organization': 'wenge', 'great-retreat': 'wenge',
+    'huangjin-text': 'wenge', 'qibenyu-text': 'wenge', 'zhangchunqiao-letters': 'wenge',
+    'tsinghua-kuaidafu': 'wenge', 'ten-questions-soe': 'wenge',
+    'history': 'international', 'soviet-party-history-vol1': 'international', 'soviet-party-history-vol2': 'international',
+    'stalin-trotsky-bukharin': 'international', 'stalin-era': 'international', 'russian-workers': 'international',
+    'german-revolution-1878-1919': 'international', 'international-movement-course-vol1': 'international',
+    'international-movement-course-vol2': 'international', 'international-movement-course-vol3': 'international',
+    'international-movement-course-vol4': 'international', 'route-dispute': 'international',
+    'global-monopoly-text': 'economics', 'keynes-china-crisis': 'economics',
+    'political-economy-introduction': 'economics', 'socialist-political-economy-shanghai-1976': 'economics',
+    'economic-accounting-ownership': 'economics', 'transition-to-socialism': 'economics',
+    'great-reversal': 'economics', 'new-workers-class-struggle': 'economics', 'class-struggle-in-contemporary-china': 'economics',
+    'branch-secretary-work-experience': 'practice', 'party-branch-fortress': 'practice',
+    'obtain-authority': 'practice', 'bolshevik-text': 'practice', 'leftist-network-security-guide': 'practice',
+    'redrock': 'literature', 'shanghai-morning': 'literature', 'red-star-over-china': 'literature',
+    'long-revolution': 'literature', 'fanshen': 'literature', 'shenfan': 'literature'
   });
 
   const escapeText = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
@@ -494,7 +489,7 @@
   }
 
   function renderAuthorFeaturedWorks(entry, terms) {
-    const authorCategory = { marx: 'classics', engels: 'classics', lenin: 'classics', stalin: 'international', mao: 'china' }[entry.id];
+    const authorCategory = { marx: 'classics', engels: 'classics', lenin: 'classics', stalin: 'classics', mao: 'classics' }[entry.id];
     if (entry.id === 'mao') return renderMaoWorks(entry, terms);
     document.querySelector('#author-featured-title').firstChild.nodeValue = '作品与文章 · 按时间排列 ';
     const allFeaturedWorks = entry.featuredWorks || [];
