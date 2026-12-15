@@ -236,6 +236,8 @@ a:hover { color: var(--accent-dark); }
   color: var(--muted);
   text-align: center;
 }
+.friend-link-item::before { content: " · "; color: var(--muted); }
+.friend-link-item[hidden] { display: none; }
 @media (max-width: 640px) {
   .seo-hero, .seo-section { padding: 1.1rem 1rem; }
 }

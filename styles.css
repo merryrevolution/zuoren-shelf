@@ -440,6 +440,8 @@ body.book-open .topbar { display: none; }
 .progress-notice { background: var(--panel); border: 2px solid var(--accent); }
 footer { border-top: 4px solid var(--ink); line-height: 2; background: var(--paper); color: var(--muted); }
 footer a { color: var(--accent-dark); text-underline-offset: .25em; }
+.friend-link-item::before { content: " · "; color: var(--muted); }
+.friend-link-item[hidden] { display: none; }
 
 @media (min-width: 701px) and (max-width: 950px) {
   .topbar { gap: .6rem; padding-inline: 1.1rem; }

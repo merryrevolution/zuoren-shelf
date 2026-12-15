@@ -32,7 +32,7 @@
   </script>
   <script>try { const theme = JSON.parse(localStorage.getItem('reading-desk:theme:v1')); if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme; } catch {}</script>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=downloads-20261205b">
+  <link rel="stylesheet" href="styles.css?v=friend-links-20261215">
 </head>
 <body>
   <header class="topbar">
@@ -174,7 +174,8 @@
     </div>
   </dialog>
   <p id="progress-notice" class="progress-notice" role="status" hidden>浏览器未允许保存阅读进度；仍可正常阅读。</p>
-  <footer><nav aria-label="站点导航"><a href="catalog/">全部书目与文章索引</a> · 友情链接：<a href="https://merryrevolution.github.io/sheke-shelf/" target="_blank" rel="noopener noreferrer">社科书架 GitHub Pages</a></nav></footer>
+  <footer><nav aria-label="站点导航"><a href="catalog/">全部书目与文章索引</a> · <span class="friend-links" data-friend-links>友情链接：<a href="https://shujia.netlify.app/" target="_blank" rel="noopener noreferrer">书架导航页</a><span class="friend-link-item" data-site-key="zuoren-netlify"><a href="https://zuorenshujia.netlify.app/" target="_blank" rel="noopener noreferrer">左人书架（Netlify）</a></span><span class="friend-link-item" data-site-key="zuoren-gh"><a href="https://merryrevolution.github.io/zuoren-shelf/" target="_blank" rel="noopener noreferrer">左人书架（GitHub）</a></span><span class="friend-link-item" data-site-key="sheke-netlify"><a href="https://shekeshujia.netlify.app/" target="_blank" rel="noopener noreferrer">社科书架（Netlify）</a></span><span class="friend-link-item" data-site-key="sheke-gh"><a href="https://merryrevolution.github.io/sheke-shelf/" target="_blank" rel="noopener noreferrer">社科书架（GitHub）</a></span></span></nav></footer>
+  <script>(function(){var h=location.hostname,p=location.pathname,k=h==='zuorenshujia.netlify.app'?'zuoren-netlify':h==='shekeshujia.netlify.app'?'sheke-netlify':h==='merryrevolution.github.io'&&p.indexOf('/zuoren-shelf')===0?'zuoren-gh':h==='merryrevolution.github.io'&&p.indexOf('/sheke-shelf')===0?'sheke-gh':'';if(k){document.querySelectorAll('[data-site-key="'+k+'"]').forEach(function(el){el.hidden=true;});}})();</script>
   <script src="reader-notes.js?v=inline-notes-20261201" defer></script>
   <script src="reader-heading.js?v=split-title-20261109" defer></script>
   <script src="app.js?v=categories-20261213" defer></script>
