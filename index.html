@@ -32,7 +32,7 @@
   </script>
   <script>try { const theme = JSON.parse(localStorage.getItem('reading-desk:theme:v1')); if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme; } catch {}</script>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=friend-links-20261215">
+  <link rel="stylesheet" href="styles.css?v=friend-links-layout-20261219">
 </head>
 <body>
   <header class="topbar">
@@ -55,6 +55,19 @@
           <a class="author-card" href="?author=stalin" data-author-link="stalin"><span class="author-portrait portrait-stalin" aria-hidden="true"></span><span class="author-name">斯大林</span></a>
           <a class="author-card" href="?author=mao" data-author-link="mao"><span class="author-portrait portrait-mao" aria-hidden="true"></span><span class="author-name">毛泽东</span></a>
         </nav>
+        <details id="friend-links-panel" class="friend-links-panel">
+          <summary class="friend-links-toggle">
+            <span class="friend-links-heading"><span class="friend-links-chevron" aria-hidden="true"></span>友情链接</span>
+            <span class="friend-links-state" aria-hidden="true"><span class="state-closed">展开</span><span class="state-open">收起</span></span>
+          </summary>
+          <nav class="friend-links-grid" data-friend-links aria-label="友情链接">
+            <a class="friend-link-card" href="https://shujia.netlify.app/" target="_blank" rel="noopener noreferrer"><span class="friend-link-copy"><span class="friend-link-title">书架导航页</span><span class="friend-link-sub">总入口</span></span><span class="friend-link-arrow" aria-hidden="true">↗</span></a>
+            <a class="friend-link-card" data-site-key="zuoren-netlify" href="https://zuorenshujia.netlify.app/" target="_blank" rel="noopener noreferrer"><span class="friend-link-copy"><span class="friend-link-title">左人书架</span><span class="friend-link-sub">Netlify 镜像</span></span><span class="friend-link-arrow" aria-hidden="true">↗</span></a>
+            <a class="friend-link-card" data-site-key="zuoren-gh" href="https://merryrevolution.github.io/zuoren-shelf/" target="_blank" rel="noopener noreferrer"><span class="friend-link-copy"><span class="friend-link-title">左人书架</span><span class="friend-link-sub">GitHub 镜像</span></span><span class="friend-link-arrow" aria-hidden="true">↗</span></a>
+            <a class="friend-link-card" data-site-key="sheke-netlify" href="https://shekeshujia.netlify.app/" target="_blank" rel="noopener noreferrer"><span class="friend-link-copy"><span class="friend-link-title">社科书架</span><span class="friend-link-sub">Netlify 镜像</span></span><span class="friend-link-arrow" aria-hidden="true">↗</span></a>
+            <a class="friend-link-card" data-site-key="sheke-gh" href="https://merryrevolution.github.io/sheke-shelf/" target="_blank" rel="noopener noreferrer"><span class="friend-link-copy"><span class="friend-link-title">社科书架</span><span class="friend-link-sub">GitHub 镜像</span></span><span class="friend-link-arrow" aria-hidden="true">↗</span></a>
+          </nav>
+        </details>
       </section>
       <section id="author-view" class="author-view is-hidden" aria-labelledby="author-title">
         <header class="author-view-head">
@@ -174,8 +187,7 @@
     </div>
   </dialog>
   <p id="progress-notice" class="progress-notice" role="status" hidden>浏览器未允许保存阅读进度；仍可正常阅读。</p>
-  <footer><nav aria-label="站点导航"><a href="catalog/">全部书目与文章索引</a> · <span class="friend-links" data-friend-links>友情链接：<a href="https://shujia.netlify.app/" target="_blank" rel="noopener noreferrer">书架导航页</a><span class="friend-link-item" data-site-key="zuoren-netlify"><a href="https://zuorenshujia.netlify.app/" target="_blank" rel="noopener noreferrer">左人书架（Netlify）</a></span><span class="friend-link-item" data-site-key="zuoren-gh"><a href="https://merryrevolution.github.io/zuoren-shelf/" target="_blank" rel="noopener noreferrer">左人书架（GitHub）</a></span><span class="friend-link-item" data-site-key="sheke-netlify"><a href="https://shekeshujia.netlify.app/" target="_blank" rel="noopener noreferrer">社科书架（Netlify）</a></span><span class="friend-link-item" data-site-key="sheke-gh"><a href="https://merryrevolution.github.io/sheke-shelf/" target="_blank" rel="noopener noreferrer">社科书架（GitHub）</a></span></span></nav></footer>
-  <script>(function(){var h=location.hostname,p=location.pathname,k=h==='zuorenshujia.netlify.app'?'zuoren-netlify':h==='shekeshujia.netlify.app'?'sheke-netlify':h==='merryrevolution.github.io'&&p.indexOf('/zuoren-shelf')===0?'zuoren-gh':h==='merryrevolution.github.io'&&p.indexOf('/sheke-shelf')===0?'sheke-gh':'';if(k){document.querySelectorAll('[data-site-key="'+k+'"]').forEach(function(el){el.hidden=true;});}})();</script>
+  <script>(function(){var h=location.hostname,p=location.pathname,k=h==='zuorenshujia.netlify.app'?'zuoren-netlify':h==='shekeshujia.netlify.app'?'sheke-netlify':h==='merryrevolution.github.io'&&p.indexOf('/zuoren-shelf')===0?'zuoren-gh':h==='merryrevolution.github.io'&&p.indexOf('/sheke-shelf')===0?'sheke-gh':'';if(k){document.querySelectorAll('[data-site-key="'+k+'"]').forEach(function(el){el.hidden=true;});}var panel=document.getElementById('friend-links-panel');if(panel){var summary=panel.querySelector('summary');var mq=window.matchMedia('(max-width: 700px)');function syncPanel(){if(mq.matches){panel.open=false;summary.removeAttribute('aria-disabled');summary.removeAttribute('tabindex');}else{panel.open=true;summary.setAttribute('aria-disabled','true');summary.setAttribute('tabindex','-1');}}syncPanel();if(mq.addEventListener)mq.addEventListener('change',syncPanel);summary.addEventListener('click',function(e){if(!mq.matches)e.preventDefault();});}})();</script>
   <script src="reader-notes.js?v=inline-notes-20261201" defer></script>
   <script src="reader-heading.js?v=split-title-20261109" defer></script>
   <script src="app.js?v=categories-20261213" defer></script>
