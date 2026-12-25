@@ -651,4 +651,4 @@
 # 版 权 页
 
 
-<center><img src="路易·波拿巴的雾月十八日_重排_待核_20261028.assets/copyright_page.jpg" width="60%"></center>
+<center><img src="路易·波拿巴的雾月十八日.assets/copyright_page.jpg" width="60%"></center>

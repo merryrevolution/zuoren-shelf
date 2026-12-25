@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-04",
+  "version": "2026-12-25",
   "books": {
     "history": [
       {
@@ -17,10 +17,10 @@
         "label": "全册",
         "md": "downloads/md/howto.md",
         "mdName": "怎么办.md",
-        "mdSize": 455984,
+        "mdSize": 455982,
         "pdf": "downloads/pdf/howto.pdf",
         "pdfName": "怎么办.pdf",
-        "pdfSize": 1991999
+        "pdfSize": 2118200
       }
     ],
     "jintui-text": [
@@ -28,10 +28,10 @@
         "label": "全册",
         "md": "downloads/md/jintui-text.md",
         "mdName": "进一步，退两步.md",
-        "mdSize": 605475,
+        "mdSize": 605485,
         "pdf": "downloads/pdf/jintui-text.pdf",
         "pdfName": "进一步，退两步.pdf",
-        "pdfSize": 2487163
+        "pdfSize": 2686798
       }
     ],
     "zuopai-text": [
@@ -39,10 +39,10 @@
         "label": "全册",
         "md": "downloads/md/zuopai-text.md",
         "mdName": "共产主义运动中的“左派”幼稚病.md",
-        "mdSize": 335877,
+        "mdSize": 334775,
         "pdf": "downloads/pdf/zuopai-text.pdf",
         "pdfName": "共产主义运动中的“左派”幼稚病.pdf",
-        "pdfSize": 1968030
+        "pdfSize": 2070843
       }
     ],
     "huangjin-text": [
@@ -50,10 +50,10 @@
         "label": "全册",
         "md": "downloads/md/huangjin-text.md",
         "mdName": "黄金海回忆录.md",
-        "mdSize": 768779,
+        "mdSize": 765408,
         "pdf": "downloads/pdf/huangjin-text.pdf",
         "pdfName": "黄金海回忆录.pdf",
-        "pdfSize": 6295073
+        "pdfSize": 6608401
       }
     ],
     "qibenyu-text": [
@@ -61,10 +61,10 @@
         "label": "全册",
         "md": "downloads/md/qibenyu-text.md",
         "mdName": "戚本禹回忆录.md",
-        "mdSize": 1695294,
+        "mdSize": 1687908,
         "pdf": "downloads/pdf/qibenyu-text.pdf",
         "pdfName": "戚本禹回忆录.pdf",
-        "pdfSize": 7552227
+        "pdfSize": 8267775
       }
     ],
     "bolshevik-text": [
@@ -94,10 +94,10 @@
         "label": "全册",
         "md": "downloads/md/maodazhuan-text.md",
         "mdName": "毛泽东大传.md",
-        "mdSize": 19892962,
+        "mdSize": 19892659,
         "pdf": "downloads/pdf/maodazhuan-text.pdf",
         "pdfName": "毛泽东大传.pdf",
-        "pdfSize": 27306698
+        "pdfSize": 38352710
       }
     ],
     "global-monopoly-text": [
@@ -116,10 +116,10 @@
         "label": "全册",
         "md": "downloads/md/keynes-china-crisis.md",
         "mdName": "凯恩斯主义和中国的经济危机.md",
-        "mdSize": 123650,
+        "mdSize": 122796,
         "pdf": "downloads/pdf/keynes-china-crisis.pdf",
         "pdfName": "凯恩斯主义和中国的经济危机.pdf",
-        "pdfSize": 3524099
+        "pdfSize": 3550467
       }
     ],
     "soviet-party-history-vol1": [
@@ -221,7 +221,7 @@
         "mdSize": 588135,
         "pdf": "downloads/pdf/mao-selected-v3.pdf",
         "pdfName": "毛泽东选集·第三卷.pdf",
-        "pdfSize": 2244509
+        "pdfSize": 2355134
       },
       {
         "label": "第四卷",
@@ -236,28 +236,28 @@
         "label": "第五卷",
         "md": "downloads/md/mao-selected-v5.md",
         "mdName": "毛泽东选集·第五卷.md",
-        "mdSize": 844221,
+        "mdSize": 840805,
         "pdf": "downloads/pdf/mao-selected-v5.pdf",
         "pdfName": "毛泽东选集·第五卷.pdf",
-        "pdfSize": 3095683
+        "pdfSize": 3216696
       },
       {
         "label": "第六卷",
         "md": "downloads/md/mao-selected-v6.md",
         "mdName": "毛泽东选集·第六卷.md",
-        "mdSize": 945752,
+        "mdSize": 941400,
         "pdf": "downloads/pdf/mao-selected-v6.pdf",
         "pdfName": "毛泽东选集·第六卷.pdf",
-        "pdfSize": 3382904
+        "pdfSize": 3608816
       },
       {
         "label": "第七卷",
         "md": "downloads/md/mao-selected-v7.md",
         "mdName": "毛泽东选集·第七卷.md",
-        "mdSize": 1011707,
+        "mdSize": 1011717,
         "pdf": "downloads/pdf/mao-selected-v7.pdf",
         "pdfName": "毛泽东选集·第七卷.pdf",
-        "pdfSize": 3583471
+        "pdfSize": 3898904
       }
     ],
     "obtain-authority": [
@@ -265,10 +265,10 @@
         "label": "全册",
         "md": "downloads/md/obtain-authority.md",
         "mdName": "获得权威——上海地下党群众工作的历史经验与启示.md",
-        "mdSize": 525765,
+        "mdSize": 525777,
         "pdf": "downloads/pdf/obtain-authority.pdf",
         "pdfName": "获得权威——上海地下党群众工作的历史经验与启示.pdf",
-        "pdfSize": 2776390
+        "pdfSize": 3135984
       }
     ],
     "wenge-history": [
@@ -276,10 +276,10 @@
         "label": "全册",
         "md": "downloads/md/wenge-history.md",
         "mdName": "文革史简明教程：政治运动篇（修订第二版）.md",
-        "mdSize": 418584,
+        "mdSize": 416217,
         "pdf": "downloads/pdf/wenge-history.pdf",
         "pdfName": "文革史简明教程：政治运动篇（修订第二版）.pdf",
-        "pdfSize": 4437163
+        "pdfSize": 4628576
       }
     ],
     "republic-course": [
@@ -290,7 +290,7 @@
         "mdSize": 998613,
         "pdf": "downloads/pdf/republic-course.pdf",
         "pdfName": "共和国的历程.pdf",
-        "pdfSize": 5721524
+        "pdfSize": 6076008
       }
     ],
     "natural-dialectics": [
@@ -301,7 +301,7 @@
         "mdSize": 785111,
         "pdf": "downloads/pdf/natural-dialectics.pdf",
         "pdfName": "自然辩证法.pdf",
-        "pdfSize": 3852638
+        "pdfSize": 4287960
       }
     ],
     "women-socialism": [
@@ -309,10 +309,10 @@
         "label": "全册",
         "md": "downloads/md/women-socialism.md",
         "mdName": "妇女与社会主义.md",
-        "mdSize": 1013570,
+        "mdSize": 1009349,
         "pdf": "downloads/pdf/women-socialism.pdf",
         "pdfName": "妇女与社会主义.pdf",
-        "pdfSize": 3787988
+        "pdfSize": 4382641
       }
     ],
     "luxun-text": [
@@ -331,10 +331,10 @@
         "label": "全册",
         "md": "downloads/md/zhangchunqiao-letters.md",
         "mdName": "张春桥狱中家书.md",
-        "mdSize": 381578,
+        "mdSize": 377972,
         "pdf": "downloads/pdf/zhangchunqiao-letters.pdf",
         "pdfName": "张春桥狱中家书.pdf",
-        "pdfSize": 2600608
+        "pdfSize": 2778458
       }
     ],
     "imperialism": [
@@ -342,10 +342,10 @@
         "label": "全册",
         "md": "downloads/md/imperialism.md",
         "mdName": "帝国主义论——帝国主义是资本主义的最高阶段.md",
-        "mdSize": 211384,
+        "mdSize": 211386,
         "pdf": "downloads/pdf/imperialism.pdf",
         "pdfName": "帝国主义论——帝国主义是资本主义的最高阶段.pdf",
-        "pdfSize": 1393951
+        "pdfSize": 1485722
       }
     ],
     "german-revolution-1878-1919": [
@@ -375,10 +375,10 @@
         "label": "全册",
         "md": "downloads/md/shenfan.md",
         "mdName": "深翻：中国一个村庄的继续革命纪实.md",
-        "mdSize": 1913706,
+        "mdSize": 1913710,
         "pdf": "downloads/pdf/shenfan.pdf",
         "pdfName": "深翻：中国一个村庄的继续革命纪实.pdf",
-        "pdfSize": 4822755
+        "pdfSize": 5479972
       }
     ],
     "great-reversal": [
@@ -386,10 +386,10 @@
         "label": "全册",
         "md": "downloads/md/great-reversal.md",
         "mdName": "大逆转：中国的私有化（1978—1989）.md",
-        "mdSize": 356065,
+        "mdSize": 356069,
         "pdf": "downloads/pdf/great-reversal.pdf",
         "pdfName": "大逆转：中国的私有化（1978—1989）.pdf",
-        "pdfSize": 2140857
+        "pdfSize": 2248539
       }
     ],
     "shanghai-morning": [
@@ -411,7 +411,7 @@
         "mdSize": 269048,
         "pdf": "downloads/pdf/state-and-revolution.pdf",
         "pdfName": "国家与革命.pdf",
-        "pdfSize": 1671836
+        "pdfSize": 1727567
       }
     ],
     "british-working-class": [
@@ -419,10 +419,10 @@
         "label": "全册",
         "md": "downloads/md/british-working-class.md",
         "mdName": "英国工人阶级状况.md",
-        "mdSize": 672976,
+        "mdSize": 671453,
         "pdf": "downloads/pdf/british-working-class.pdf",
         "pdfName": "英国工人阶级状况.pdf",
-        "pdfSize": 2619768
+        "pdfSize": 2744327
       }
     ],
     "political-economy-introduction": [
@@ -430,10 +430,10 @@
         "label": "全册",
         "md": "downloads/md/political-economy-introduction.md",
         "mdName": "政治经济学概论.md",
-        "mdSize": 999855,
+        "mdSize": 999857,
         "pdf": "downloads/pdf/political-economy-introduction.pdf",
         "pdfName": "政治经济学概论.pdf",
-        "pdfSize": 3327760
+        "pdfSize": 3713002
       }
     ],
     "economic-accounting-ownership": [
@@ -441,10 +441,10 @@
         "label": "全册",
         "md": "downloads/md/economic-accounting-ownership.md",
         "mdName": "经济核算与所有制形式.md",
-        "mdSize": 313526,
+        "mdSize": 313528,
         "pdf": "downloads/pdf/economic-accounting-ownership.pdf",
         "pdfName": "经济核算与所有制形式.pdf",
-        "pdfSize": 1812268
+        "pdfSize": 1994102
       }
     ],
     "manifesto": [
@@ -452,10 +452,10 @@
         "label": "全册",
         "md": "downloads/md/manifesto.md",
         "mdName": "共产党宣言.md",
-        "mdSize": 135855,
+        "mdSize": 135849,
         "pdf": "downloads/pdf/manifesto.pdf",
         "pdfName": "共产党宣言.pdf",
-        "pdfSize": 1537294
+        "pdfSize": 1599287
       }
     ],
     "german-ideology": [
@@ -463,10 +463,10 @@
         "label": "全册",
         "md": "downloads/md/german-ideology.md",
         "mdName": "德意志意识形态.md",
-        "mdSize": 1409699,
+        "mdSize": 1402590,
         "pdf": "downloads/pdf/german-ideology.pdf",
         "pdfName": "德意志意识形态.pdf",
-        "pdfSize": 3888170
+        "pdfSize": 4673199
       }
     ],
     "class-struggles-france": [
@@ -485,7 +485,7 @@
         "label": "全册",
         "md": "downloads/md/eighteenth-brumaire.md",
         "mdName": "路易·波拿巴的雾月十八日.md",
-        "mdSize": 227562,
+        "mdSize": 227539,
         "pdf": "downloads/pdf/eighteenth-brumaire.pdf",
         "pdfName": "路易·波拿巴的雾月十八日.pdf",
         "pdfSize": 1451835
@@ -518,10 +518,10 @@
         "label": "全册",
         "md": "downloads/md/two-routes-course.md",
         "mdName": "中国共产党两条路线斗争史讲义.md",
-        "mdSize": 612852,
+        "mdSize": 612851,
         "pdf": "downloads/pdf/two-routes-course.pdf",
         "pdfName": "中国共产党两条路线斗争史讲义.pdf",
-        "pdfSize": 3715521
+        "pdfSize": 3964122
       }
     ],
     "red-star-over-china": [
@@ -529,10 +529,10 @@
         "label": "全册",
         "md": "downloads/md/red-star-over-china.md",
         "mdName": "红星照耀中国.md",
-        "mdSize": 810205,
+        "mdSize": 810941,
         "pdf": "downloads/pdf/red-star-over-china.pdf",
         "pdfName": "红星照耀中国.pdf",
-        "pdfSize": 7441809
+        "pdfSize": 7671889
       }
     ],
     "international-movement-course-vol1": [
@@ -562,10 +562,10 @@
         "label": "全册",
         "md": "downloads/md/international-movement-course-vol3.md",
         "mdName": "国际共产主义运动史讲义初稿·第三册.md",
-        "mdSize": 630362,
+        "mdSize": 630341,
         "pdf": "downloads/pdf/international-movement-course-vol3.pdf",
         "pdfName": "国际共产主义运动史讲义初稿·第三册.pdf",
-        "pdfSize": 3195943
+        "pdfSize": 3471032
       }
     ],
     "international-movement-course-vol4": [
@@ -606,10 +606,10 @@
         "label": "全册",
         "md": "downloads/md/anti-duhring.md",
         "mdName": "反杜林论.md",
-        "mdSize": 958498,
+        "mdSize": 958505,
         "pdf": "downloads/pdf/anti-duhring.pdf",
         "pdfName": "反杜林论.pdf",
-        "pdfSize": 3685547
+        "pdfSize": 4193297
       }
     ],
     "redrock": [
@@ -617,10 +617,10 @@
         "label": "全册",
         "md": "downloads/md/redrock.md",
         "mdName": "红岩.md",
-        "mdSize": 1009598,
+        "mdSize": 1009604,
         "pdf": "downloads/pdf/redrock.pdf",
         "pdfName": "红岩.pdf",
-        "pdfSize": 6392427
+        "pdfSize": 6921125
       }
     ],
     "lenin-selected": [
@@ -666,10 +666,10 @@
         "label": "全册",
         "md": "downloads/md/route-dispute.md",
         "mdName": "关于国际共产主义运动总路线的论战.md",
-        "mdSize": 898722,
+        "mdSize": 898768,
         "pdf": "downloads/pdf/route-dispute.pdf",
         "pdfName": "关于国际共产主义运动总路线的论战.pdf",
-        "pdfSize": 3242927
+        "pdfSize": 3570436
       }
     ],
     "new-workers-class-struggle": [
@@ -677,10 +677,10 @@
         "label": "全册",
         "md": "downloads/md/new-workers-class-struggle.md",
         "mdName": "新时代工人的阶级斗争.md",
-        "mdSize": 149285,
+        "mdSize": 149293,
         "pdf": "downloads/pdf/new-workers-class-struggle.pdf",
         "pdfName": "新时代工人的阶级斗争.pdf",
-        "pdfSize": 2700565
+        "pdfSize": 2794675
       }
     ],
     "workers-revolutionary-philosophy-history": [
@@ -688,10 +688,10 @@
         "label": "全册",
         "md": "downloads/md/workers-revolutionary-philosophy-history.md",
         "mdName": "中国劳动人民革命哲学史略（讨论稿）.md",
-        "mdSize": 246806,
+        "mdSize": 246822,
         "pdf": "downloads/pdf/workers-revolutionary-philosophy-history.pdf",
         "pdfName": "中国劳动人民革命哲学史略（讨论稿）.pdf",
-        "pdfSize": 2357767
+        "pdfSize": 2545047
       }
     ],
     "great-retreat": [
@@ -699,10 +699,10 @@
         "label": "全册",
         "md": "downloads/md/great-retreat.md",
         "mdName": "大跃退.md",
-        "mdSize": 351572,
+        "mdSize": 350126,
         "pdf": "downloads/pdf/great-retreat.pdf",
         "pdfName": "大跃退.pdf",
-        "pdfSize": 2115312
+        "pdfSize": 2192437
       }
     ],
     "bettelheim-industrial-organization": [
@@ -713,7 +713,7 @@
         "mdSize": 315597,
         "pdf": "downloads/pdf/bettelheim-industrial-organization.pdf",
         "pdfName": "中国的文化大革命与工业组织.pdf",
-        "pdfSize": 1794971
+        "pdfSize": 1900493
       }
     ],
     "transition-to-socialism": [
@@ -721,10 +721,10 @@
         "label": "全册",
         "md": "downloads/md/transition-to-socialism.md",
         "mdName": "论向社会主义过渡.md",
-        "mdSize": 324791,
+        "mdSize": 323741,
         "pdf": "downloads/pdf/transition-to-socialism.pdf",
         "pdfName": "论向社会主义过渡.pdf",
-        "pdfSize": 1545740
+        "pdfSize": 1584115
       }
     ],
     "ten-questions-soe": [
@@ -743,10 +743,10 @@
         "label": "全册",
         "md": "downloads/md/long-revolution.md",
         "mdName": "漫长的革命.md",
-        "mdSize": 604110,
+        "mdSize": 604282,
         "pdf": "downloads/pdf/long-revolution.pdf",
         "pdfName": "漫长的革命.pdf",
-        "pdfSize": 2909277
+        "pdfSize": 3163334
       }
     ],
     "engels-family-origin": [
@@ -754,10 +754,10 @@
         "label": "全册",
         "md": "downloads/md/engels-family-origin.md",
         "mdName": "家庭、私有制和国家的起源.md",
-        "mdSize": 365783,
+        "mdSize": 365787,
         "pdf": "downloads/pdf/engels-family-origin.pdf",
         "pdfName": "家庭、私有制和国家的起源.pdf",
-        "pdfSize": 1673436
+        "pdfSize": 1763520
       }
     ],
     "lenin-three-sources": [
@@ -790,7 +790,7 @@
         "mdSize": 187598,
         "pdf": "downloads/pdf/lenin-kautsky.pdf",
         "pdfName": "无产阶级革命和叛徒考茨基.pdf",
-        "pdfSize": 1238579
+        "pdfSize": 1288531
       }
     ],
     "lenin-two-tactics": [
@@ -820,10 +820,10 @@
         "label": "全篇",
         "md": "downloads/md/mx-lenin-f8b2398751.md",
         "mdName": "论民族自决权.md",
-        "mdSize": 143199,
+        "mdSize": 142414,
         "pdf": "downloads/pdf/mx-lenin-f8b2398751.pdf",
         "pdfName": "论民族自决权.pdf",
-        "pdfSize": 1118490
+        "pdfSize": 1162178
       }
     ],
     "leftist-network-security-guide": [
@@ -879,6 +879,72 @@
         "pdf": "downloads/pdf/tsinghua-kuaidafu.pdf",
         "pdfName": "清华蒯大富.pdf",
         "pdfSize": 15003113
+      }
+    ],
+    "socialist-political-economy-shanghai-1976": [
+      {
+        "label": "全册",
+        "md": "downloads/md/socialist-political-economy-shanghai-1976.md",
+        "mdName": "社会主义政治经济学（1976年上海版）.md",
+        "mdSize": 925342,
+        "pdf": "downloads/pdf/socialist-political-economy-shanghai-1976.pdf",
+        "pdfName": "社会主义政治经济学（1976年上海版）.pdf",
+        "pdfSize": 4070043
+      }
+    ],
+    "stalin-foundations": [
+      {
+        "label": "全册",
+        "md": "downloads/md/stalin-foundations.md",
+        "mdName": "论列宁主义基础.md",
+        "mdSize": 191239,
+        "pdf": "downloads/pdf/stalin-foundations.pdf",
+        "pdfName": "论列宁主义基础.pdf",
+        "pdfSize": 1242719
+      }
+    ],
+    "marx-capital-1": [
+      {
+        "label": "全册",
+        "md": "downloads/md/marx-capital-1.md",
+        "mdName": "资本论第一卷.md",
+        "mdSize": 1565497,
+        "pdf": "downloads/pdf/marx-capital-1.pdf",
+        "pdfName": "资本论第一卷.pdf",
+        "pdfSize": 5042331
+      }
+    ],
+    "mx-marx-129e8978d1": [
+      {
+        "label": "全册",
+        "md": "downloads/md/mx-marx-129e8978d1.md",
+        "mdName": "资本论第二卷.md",
+        "mdSize": 1183720,
+        "pdf": "downloads/pdf/mx-marx-129e8978d1.pdf",
+        "pdfName": "资本论第二卷.pdf",
+        "pdfSize": 3572219
+      }
+    ],
+    "mx-marx-1fa575ca81": [
+      {
+        "label": "全册",
+        "md": "downloads/md/mx-marx-1fa575ca81.md",
+        "mdName": "资本论第三卷.md",
+        "mdSize": 2146732,
+        "pdf": "downloads/pdf/mx-marx-1fa575ca81.pdf",
+        "pdfName": "资本论第三卷.pdf",
+        "pdfSize": 5982451
+      }
+    ],
+    "stalin-economic-problems": [
+      {
+        "label": "全册",
+        "md": "downloads/md/stalin-economic-problems.md",
+        "mdName": "苏联社会主义经济问题.md",
+        "mdSize": 145169,
+        "pdf": "downloads/pdf/stalin-economic-problems.pdf",
+        "pdfName": "苏联社会主义经济问题.pdf",
+        "pdfSize": 1199525
       }
     ]
   }
