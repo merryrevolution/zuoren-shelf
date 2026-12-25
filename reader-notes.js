@@ -104,7 +104,7 @@
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 8000);
       try {
-        const response = await fetch(`${book.sectionPath}/${encodeURIComponent(section.id)}.json`, { cache: 'no-store', signal: controller.signal });
+        const response = await fetch(`${book.sectionPath}/${encodeURIComponent(section.id)}.json`, { signal: controller.signal });
         if (!response.ok) throw new Error('notes unavailable');
         const data = await response.json();
         const root = document.createElement('div');
@@ -206,7 +206,12 @@
       const unique = new Map(candidates.map((note) => [note.html, note]));
       return unique.size === 1 ? unique.values().next().value : null;
     };
-    const insideDefinition = (node) => [...definitionNodes].some((definition) => definition === node || definition.contains(node));
+    const insideDefinition = (node) => {
+      for (let cur = node; cur && cur !== target; cur = cur.parentNode) {
+        if (definitionNodes.has(cur)) return true;
+      }
+      return false;
+    };
     target.querySelectorAll('sup').forEach((sup) => {
       if (insideDefinition(sup) || isExponent(sup)) return;
       const note = lookup(sup.textContent, sup);

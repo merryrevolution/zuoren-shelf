@@ -6,13 +6,7 @@
   const authorTitle = document.querySelector('#author-title');
   const authorBio = document.querySelector('#author-bio');
   const authorPortrait = document.querySelector('#author-profile-portrait');
-  const authorProfiles = {
-    marx: '卡尔·马克思（1818—1883），德国思想家、政治经济学批判者和国际工人运动活动家。他与恩格斯共同发展了历史唯物主义，其著作涉及资本主义经济、阶级斗争和革命。',
-    engels: '弗里德里希·恩格斯（1820—1895），德国思想家和国际工人运动活动家。他与马克思长期合作，研究工人阶级状况、哲学和社会主义，并整理出版《资本论》后两卷。',
-    lenin: '弗拉基米尔·伊里奇·列宁（1870—1924），俄国革命者、布尔什维克党领导人。他论述了帝国主义、国家、革命与社会主义建设，并参与领导十月革命和苏维埃政权建设。',
-    stalin: '约瑟夫·维萨里奥诺维奇·斯大林（1878—1953），苏联政治领导人和马克思主义者。他的著作涉及民族问题、列宁主义、党内论争和苏联社会主义建设。',
-    mao: '毛泽东（1893—1976），中国革命者、中国共产党和中华人民共和国的主要领导人。他的著作涉及中国革命、哲学、战争、社会主义建设和阶级斗争。'
-  };
+  let authorProfiles = {};
   const authorSummary = document.querySelector('#author-summary');
   const authorFeaturedList = document.querySelector('#author-featured-list');
   const authorFeaturedCount = document.querySelector('#author-featured-count');
@@ -78,7 +72,14 @@
   syncBrowserThemeColor();
 
   let books = [];
+  let shelfBooks = [];
   let authorIndex = [];
+  let authorIndexLoaded = false;
+  let authorIndexPromise = null;
+  let bookMetaById = {};
+  const bookManifestCache = new Map();
+  let categories = [];
+  let searchDebounceTimer = null;
   let downloadManifest = {};
   let activeAuthor = null;
   let activeCategory = 'all';
@@ -104,48 +105,7 @@
   const blockSelector = 'h1,h2,h3,h4,h5,h6,p,li,blockquote,summary,img';
   const sectionCache = new Map();
 
-  const categories = [
-    { id: 'all', label: '全部' },
-    { id: 'classics', label: '经典与理论' },
-    { id: 'china', label: '中国革命与党史' },
-    { id: 'wenge', label: '文革史与亲历' },
-    { id: 'international', label: '国际共运史' },
-    { id: 'economics', label: '政治经济与现实' },
-    { id: 'practice', label: '组织与工作方法' },
-    { id: 'literature', label: '革命文学与纪实' }
-  ];
-  window.bookCategoryById = Object.freeze({
-    'howto': 'classics', 'jintui-text': 'classics', 'zuopai-text': 'classics', 'lenin-selected': 'classics',
-    'natural-dialectics': 'classics', 'women-socialism': 'classics', 'imperialism': 'classics',
-    'state-and-revolution': 'classics', 'manifesto': 'classics', 'german-ideology': 'classics',
-    'class-struggles-france': 'classics', 'eighteenth-brumaire': 'classics', 'civil-war': 'classics',
-    'ludwig-feuerbach': 'classics', 'anti-duhring': 'classics', 'british-working-class': 'classics',
-    'workers-revolutionary-philosophy-history': 'classics',
-    'marx-wage-price-profit': 'classics', 'marx-capital-1': 'classics', 'marx-gotha-critique': 'classics',
-    'engels-principles': 'classics', 'engels-authority': 'classics', 'engels-socialism': 'classics', 'engels-family-origin': 'classics',
-    'lenin-two-tactics': 'classics', 'lenin-three-sources': 'classics', 'lenin-april-theses': 'classics', 'lenin-kautsky': 'classics',
-    'stalin-anarchism-socialism': 'classics', 'stalin-national-question': 'classics', 'stalin-foundations': 'classics', 'stalin-linguistics': 'classics',
-    'mao-selected': 'classics',
-    'bloodfire': 'china', 'maodazhuan-text': 'china', 'republic-course': 'china', 'luxun-text': 'china',
-    'two-routes-course': 'china', 'ccp-history-course-upper': 'china', 'ccp-history-course-lower': 'china',
-    'wenge-history': 'wenge', 'failure-of-charisma': 'wenge', 'wuhan-cultural-revolution-chronicle': 'wenge',
-    'bettelheim-industrial-organization': 'wenge', 'great-retreat': 'wenge',
-    'huangjin-text': 'wenge', 'qibenyu-text': 'wenge', 'zhangchunqiao-letters': 'wenge',
-    'tsinghua-kuaidafu': 'wenge', 'ten-questions-soe': 'wenge',
-    'history': 'international', 'soviet-party-history-vol1': 'international', 'soviet-party-history-vol2': 'international',
-    'stalin-trotsky-bukharin': 'international', 'stalin-era': 'international', 'russian-workers': 'international',
-    'german-revolution-1878-1919': 'international', 'international-movement-course-vol1': 'international',
-    'international-movement-course-vol2': 'international', 'international-movement-course-vol3': 'international',
-    'international-movement-course-vol4': 'international', 'route-dispute': 'international',
-    'global-monopoly-text': 'economics', 'keynes-china-crisis': 'economics',
-    'political-economy-introduction': 'economics', 'socialist-political-economy-shanghai-1976': 'economics',
-    'economic-accounting-ownership': 'economics', 'transition-to-socialism': 'economics',
-    'great-reversal': 'economics', 'new-workers-class-struggle': 'economics', 'class-struggle-in-contemporary-china': 'economics',
-    'branch-secretary-work-experience': 'practice', 'party-branch-fortress': 'practice',
-    'obtain-authority': 'practice', 'bolshevik-text': 'practice', 'leftist-network-security-guide': 'practice',
-    'redrock': 'literature', 'shanghai-morning': 'literature', 'red-star-over-china': 'literature',
-    'long-revolution': 'literature', 'fanshen': 'literature', 'shenfan': 'literature'
-  });
+  window.bookCategoryById = Object.freeze({});
 
   const escapeText = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
   const isMobileReader = () => modeQuery.matches;
@@ -159,10 +119,10 @@
   }
 
   function bookReaderUrl(book) {
-    const firstSection = book.sections?.find((section) => section.readerHidden !== true);
+    const firstSectionId = book.firstSectionId || book.sections?.find((section) => section.readerHidden !== true)?.id;
     const url = siteBaseUrl();
     url.searchParams.set('book', book.id);
-    if (firstSection) url.searchParams.set('section', firstSection.id);
+    if (firstSectionId) url.searchParams.set('section', firstSectionId);
     return url.href;
   }
 
@@ -329,12 +289,56 @@
     setMobileChrome(false);
   }
 
-  function applyLocation({ initial = false, state = window.history.state } = {}) {
+  async function loadAuthorIndex() {
+    if (authorIndexLoaded) return;
+    if (!authorIndexPromise) {
+      authorIndexPromise = fetch('author-index.json').then(async (res) => {
+        if (!res.ok) throw new Error('author index unavailable');
+        const data = await res.json();
+        authorProfiles = data.authorProfiles && typeof data.authorProfiles === 'object' ? data.authorProfiles : {};
+        authorIndex = Array.isArray(data.authorIndex) ? data.authorIndex : [];
+        bookMetaById = data.bookMetaById && typeof data.bookMetaById === 'object' ? data.bookMetaById : {};
+        authorIndexLoaded = true;
+      }).catch((err) => {
+        authorIndexPromise = null;
+        throw err;
+      });
+    }
+    return authorIndexPromise;
+  }
+
+  async function loadBookManifest(bookId) {
+    if (!bookId) return null;
+    if (bookManifestCache.has(bookId)) return bookManifestCache.get(bookId);
+    const promise = fetch(`books/${encodeURIComponent(bookId)}/manifest.json`).then(async (res) => {
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (data?.id) bookMetaById[data.id] = data;
+      return data;
+    }).catch(() => {
+      bookManifestCache.delete(bookId);
+      return null;
+    });
+    bookManifestCache.set(bookId, promise);
+    return promise;
+  }
+
+  function findBookMeta(bookId) {
+    return bookMetaById[bookId] || books.find((item) => item.id === bookId) || null;
+  }
+
+  async function applyLocation({ initial = false, state = window.history.state } = {}) {
     const params = new URLSearchParams(window.location.search);
     const requestedAuthor = params.get('author');
     const requestedBookId = params.get('book');
     const requestedSectionId = params.get('section');
-    activeAuthor = authorIndex.find((entry) => entry.id === requestedAuthor) || null;
+    if (requestedAuthor) {
+      try { await loadAuthorIndex(); } catch { /* Author view gracefully falls back if unavailable. */ }
+    }
+    activeAuthor = requestedAuthor ? (authorIndex.find((entry) => entry.id === requestedAuthor) || null) : null;
+    if (activeAuthor?.id === 'mao') {
+      try { await loadBookManifest('mao-selected'); } catch { /* Rendered empty state handles failure. */ }
+    }
     showRouteNotice('');
     if (!initial && currentBook && !reader.classList.contains('is-hidden')) {
       rememberPosition();
@@ -344,11 +348,11 @@
     const nextRouteKey = routeState.zuorenRouteKey || null;
 
     if (params.has('book')) {
-      const bookIndex = books.findIndex((book) => book.id === requestedBookId);
-      const requestedBook = books[bookIndex];
-      const sectionExists = requestedBook?.type !== 'scan'
-        && requestedBook?.sections?.some((section) => section.id === requestedSectionId);
-      if (bookIndex < 0) {
+      const requestedBook = requestedBookId ? await loadBookManifest(requestedBookId) : null;
+      const sectionExists = requestedBook?.type === 'scan'
+        ? true
+        : requestedBook?.sections?.some((section) => section.id === requestedSectionId);
+      if (!requestedBook) {
         clearReaderForLocationChange();
         currentRouteKey = nextRouteKey;
         if (!currentRouteKey) ensureRouteKey();
@@ -361,10 +365,10 @@
         currentRouteKey = nextRouteKey;
         if (!currentRouteKey) ensureRouteKey();
         renderShelf();
-        openReader(bookIndex, requestedSectionId, { historyMode: 'none' });
+        await openReader(requestedBook, requestedSectionId, { historyMode: 'none' });
         return;
       }
-      if (!requestedSectionId || !sectionExists) {
+      if (requestedBook.type !== 'scan' && (!requestedSectionId || !sectionExists)) {
         clearReaderForLocationChange();
         currentRouteKey = nextRouteKey;
         if (!currentRouteKey) ensureRouteKey();
@@ -376,13 +380,14 @@
       currentRouteKey = nextRouteKey;
       if (!currentRouteKey) ensureRouteKey();
       renderShelf();
-      const requestedSection = requestedBook.sections.find((section) => section.id === requestedSectionId);
+      const requestedSection = requestedBook.type === 'scan'
+        ? null : requestedBook.sections.find((section) => section.id === requestedSectionId);
       const position = requestedSection?.readerHidden
         ? null : routePositionFor(currentRouteKey, requestedBook, requestedSectionId);
       if (requestedSection?.readerHidden) {
         showRouteNotice(`《${requestedBook.title}》的原书目录页已隐藏，已跳到正文。`);
       }
-      openReader(bookIndex, requestedSectionId, { historyMode: 'none', position });
+      await openReader(requestedBook, requestedSectionId, { historyMode: 'none', position });
       return;
     }
 
@@ -392,47 +397,52 @@
     renderShelf();
     if (initial && !params.has('author')) {
       const activeBook = readStored(activeBookKey);
-      const index = books.findIndex((book) => book.id === activeBook);
-      if (index !== -1) openReader(index, null, { historyMode: 'replace' });
+      if (activeBook && findBookMeta(activeBook)) {
+        await openReader(activeBook, null, { historyMode: 'replace' });
+      }
     }
   }
 
   async function loadBooks() {
     const [response, manifest] = await Promise.all([
-      fetch('book-index.json', { cache: 'no-store' }),
-      fetch('downloads-manifest.json', { cache: 'no-store' }).then((res) => (res.ok ? res.json() : null)).catch(() => null)
+      fetch('shelf-index.json'),
+      fetch('downloads-manifest.json').then((res) => (res.ok ? res.json() : null)).catch(() => null)
     ]);
     if (!response.ok) throw new Error('books unavailable');
     const data = await response.json();
-    books = data.books || [];
-    authorIndex = Array.isArray(data.authorIndex) ? data.authorIndex : [];
+    categories = Array.isArray(data.categories) ? data.categories : [];
+    window.bookCategoryById = Object.freeze(data.bookCategoryById && typeof data.bookCategoryById === 'object' ? data.bookCategoryById : {});
+    shelfBooks = Array.isArray(data.books) ? data.books : [];
+    books = shelfBooks;
+    shelfBooks.forEach((book) => { bookMetaById[book.id] = book; });
     downloadManifest = manifest?.books && typeof manifest.books === 'object' ? manifest.books : {};
     renderCategoryFilters();
-    applyLocation({ initial: true });
+    await applyLocation({ initial: true });
   }
 
   function renderCategoryFilters() {
-    const shelfBooks = books.filter((book) => !book.authorOnly);
     categoryFilters.innerHTML = categories.map((category) => {
       const count = category.id === 'all'
         ? shelfBooks.length
         : shelfBooks.filter((book) => window.bookCategoryById[book.id] === category.id).length;
       return `<button class="category-filter" type="button" data-category="${category.id}" aria-pressed="${category.id === activeCategory}">${category.label}<span aria-hidden="true">${count}</span></button>`;
     }).join('');
-    categoryFilters.querySelectorAll('[data-category]').forEach((button) => button.addEventListener('click', () => {
-      activeCategory = button.dataset.category;
-      categoryFilters.querySelectorAll('[data-category]').forEach((filter) => {
-        filter.setAttribute('aria-pressed', String(filter.dataset.category === activeCategory));
-      });
-      renderShelf();
-    }));
   }
+  categoryFilters.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-category]');
+    if (!button) return;
+    activeCategory = button.dataset.category;
+    categoryFilters.querySelectorAll('[data-category]').forEach((filter) => {
+      filter.setAttribute('aria-pressed', String(filter.dataset.category === activeCategory));
+    });
+    renderShelf();
+  });
 
 
   function filteredBooks(ids, terms) {
-    return books.map((book, index) => ({ book, index, saved: readProgress(book) }))
+    const source = ids === null ? shelfBooks : ids.map((id) => findBookMeta(id)).filter(Boolean);
+    return source.map((book, index) => ({ book, index, saved: readProgress(book) }))
       .filter(({ book }) => ids !== null || !book.authorOnly)
-      .filter(({ book }) => ids === null || ids.includes(book.id))
       .filter(({ book }) => activeCategory === 'all' || window.bookCategoryById[book.id] === activeCategory)
       .filter(({ book }) => terms.every((term) => `${book.title} ${book.author}`.toLocaleLowerCase().includes(term)))
       .sort((a, b) => Number(Boolean(b.saved)) - Number(Boolean(a.saved)) || a.index - b.index);
@@ -456,33 +466,42 @@
   }
 
   function renderBookCards(target, items) {
-    target.innerHTML = items.length ? items.map(({ book, index, saved }) => {
+    target.innerHTML = items.length ? items.map(({ book, saved }) => {
       const downloadBtn = bookHasDownload(book)
         ? `<button class="download-button" type="button" data-download-book="${escapeText(book.id)}" aria-label="下载《${escapeText(book.title)}》">下载</button>`
         : '';
-      return `<article class="book-card ${saved ? 'ready' : ''}"><div class="book-face"><h2>${escapeText(book.title)}</h2><p class="book-byline">${escapeText(book.author)}</p></div><div class="book-foot">${downloadBtn}<a class="open-button" href="${escapeText(bookReaderUrl(book))}" data-book="${index}" aria-label="${saved ? '继续阅读' : '开始阅读'}《${escapeText(book.title)}》">${saved ? '继续阅读' : '开始阅读'}</a></div></article>`;
+      return `<article class="book-card ${saved ? 'ready' : ''}"><div class="book-face"><h2>${escapeText(book.title)}</h2><p class="book-byline">${escapeText(book.author)}</p></div><div class="book-foot">${downloadBtn}<a class="open-button" href="${escapeText(bookReaderUrl(book))}" data-book-id="${escapeText(book.id)}" aria-label="${saved ? '继续阅读' : '开始阅读'}《${escapeText(book.title)}》">${saved ? '继续阅读' : '开始阅读'}</a></div></article>`;
     }).join('') : '';
-    target.querySelectorAll('[data-book]').forEach((link) => link.addEventListener('click', (event) => {
-      if (!shouldInterceptLink(event)) return;
-      event.preventDefault();
-      openReader(Number(link.dataset.book));
-    }));
-    target.querySelectorAll('[data-download-book]').forEach((button) => button.addEventListener('click', () => {
-      const book = books.find((item) => item.id === button.dataset.downloadBook);
-      if (book) openDownloadDialog(book);
-    }));
   }
 
+  function handleBookCardClick(event) {
+    const downloadButton = event.target.closest('[data-download-book]');
+    if (downloadButton) {
+      const bookId = downloadButton.dataset.downloadBook;
+      const meta = findBookMeta(bookId);
+      if (meta) openDownloadDialog(meta);
+      return;
+    }
+    const link = event.target.closest('[data-book-id]');
+    if (!link || !shouldInterceptLink(event)) return;
+    event.preventDefault();
+    openReader(link.dataset.bookId);
+  }
+  bookList.addEventListener('click', handleBookCardClick);
+  authorReferences.addEventListener('click', handleBookCardClick);
+
   function authorWorkLink(work, label, attributes = '') {
-    const bookIndex = books.findIndex((book) => book.id === work.bookId);
-    const book = books[bookIndex];
-    const section = book?.sections?.find((item) => item.id === work.sectionId && item.readerHidden !== true);
-    if (book && section) {
-      const url = new URL(window.location.href);
-      url.searchParams.set('author', activeAuthor.id);
-      url.searchParams.set('book', book.id);
-      url.searchParams.set('section', section.id);
-      return `<a href="${escapeText(`${url.pathname}${url.search}`)}"${attributes}>${escapeText(label)}</a>`;
+    const book = findBookMeta(work.bookId);
+    if (book && work.sectionId) {
+      const sectionOk = !Array.isArray(book.sections)
+        || book.sections.some((item) => item.id === work.sectionId && item.readerHidden !== true);
+      if (sectionOk) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('author', activeAuthor.id);
+        url.searchParams.set('book', book.id);
+        url.searchParams.set('section', work.sectionId);
+        return `<a href="${escapeText(`${url.pathname}${url.search}`)}"${attributes}>${escapeText(label)}</a>`;
+      }
     }
     if (work.url) return `<a href="${escapeText(work.url)}" target="_blank" rel="noopener noreferrer"${attributes}>${escapeText(label)}</a>`;
     return `<span>${escapeText(label)}</span>`;
@@ -547,8 +566,25 @@
   }
 
   function renderMaoWorks(entry, terms) {
-    const selected = books.find((book) => book.id === 'mao-selected');
-    if (!selected) return 0;
+    const selectedPromise = bookManifestCache.get('mao-selected');
+    let selected = null;
+    if (selectedPromise) {
+      // If still a Promise, trigger a rerender once resolved
+      selectedPromise.then((data) => {
+        if (data && activeAuthor?.id === 'mao' && !authorFeaturedList.children.length) renderShelf();
+      });
+    }
+    selected = bookMetaById['mao-selected']?.sections ? bookMetaById['mao-selected'] : null;
+    if (!selected) {
+      loadBookManifest('mao-selected').then((data) => {
+        if (!data) return;
+        bookMetaById['mao-selected'] = data;
+        if (activeAuthor?.id === 'mao') renderShelf();
+      });
+      authorFeaturedCount.textContent = '（…）';
+      authorFeaturedList.innerHTML = '';
+      return 0;
+    }
     const normalizeTitle = (title) => title.normalize('NFKC').replace(/刘易斯/g, '路易斯').replace(/[\s\p{P}\p{S}]/gu, '');
     const bySection = new Map((entry.featuredWorks || []).filter((work) => work.bookId === selected.id).map((work) => [work.sectionId, work]));
     const selectedTitles = new Set(selected.sections.filter((section) => section.level === 2).map((section) => normalizeTitle(section.title)));
@@ -612,7 +648,7 @@
     authorView.classList.toggle('is-hidden', !entry);
     if (!entry) {
       const visible = filteredBooks(null, terms);
-      shelfCount.textContent = filterActive ? `找到 ${visible.length} 本` : `共 ${books.filter((book) => !book.authorOnly).length} 本`;
+      shelfCount.textContent = filterActive ? `找到 ${visible.length} 本` : `共 ${shelfBooks.length} 本`;
       if (visible.length) renderBookCards(bookList, visible);
       else bookList.innerHTML = '<p class="shelf-empty">没有找到这本书，试试书名中的其他字或作者名。</p>';
       syncRouteMetadata();
@@ -673,13 +709,31 @@
       }).join('');
     desktopToc.innerHTML = html;
     mobileToc.innerHTML = html;
-    [desktopToc, mobileToc].forEach((nav) => nav.querySelectorAll('.toc-link').forEach((link) => link.addEventListener('click', (event) => {
-      if (!shouldInterceptLink(event)) return;
-      event.preventDefault();
-      closeToc(false);
-      openSection(Number(link.dataset.index));
-    })));
   }
+
+  function syncActiveTocLink() {
+    [desktopToc, mobileToc].forEach((nav) => {
+      nav.querySelectorAll('.toc-link.active').forEach((el) => {
+        el.classList.remove('active');
+        el.removeAttribute('aria-current');
+      });
+      const active = nav.querySelector(`.toc-link[data-index="${current}"]`);
+      if (active) {
+        active.classList.add('active');
+        active.setAttribute('aria-current', 'page');
+      }
+    });
+  }
+
+  function handleTocClick(event) {
+    const link = event.target.closest('.toc-link');
+    if (!link || !shouldInterceptLink(event)) return;
+    event.preventDefault();
+    closeToc(false);
+    openSection(Number(link.dataset.index));
+  }
+  desktopToc.addEventListener('click', handleTocClick);
+  mobileToc.addEventListener('click', handleTocClick);
 
   function setTocOpen(open, returnFocus = true) {
     const wasOpen = mobileTocPanel.classList.contains('is-open');
@@ -856,11 +910,14 @@
   function readProgress(book) {
     const saved = readStored(progressPrefix + book.id);
     if (!saved || saved.version !== 1 || typeof saved.sectionId !== 'string') return null;
+    if (saved.source !== (book.sectionPath || book.pagePath)) return null;
+    if (!Array.isArray(book.sections) && book.type !== 'scan') {
+      return { ...saved, index: 0 };
+    }
     const sectionId = book.type === 'scan' ? saved.sectionId : (book.progressAliases?.[saved.sectionId] || saved.sectionId);
     const index = book.type === 'scan' ? Number(sectionId) : book.sections.findIndex((s) => s.id === sectionId);
     const total = book.type === 'scan' ? book.pageCount : book.sections.length;
     if (!Number.isInteger(index) || index < 0 || index >= total) return null;
-    if (saved.source !== (book.sectionPath || book.pagePath)) return null;
     return { ...saved, sectionId, index };
   }
 
@@ -971,7 +1028,7 @@
   async function getSectionHtml(section, book = currentBook) {
     const key = sectionCacheKey(section, book);
     if (!sectionCache.has(key)) {
-      const response = await fetch(`${book.sectionPath}/${encodeURIComponent(section.id)}.json`, { cache: 'no-store' });
+      const response = await fetch(`${book.sectionPath}/${encodeURIComponent(section.id)}.json`);
       if (!response.ok) throw new Error('section unavailable');
       const data = await response.json();
       sectionCache.set(key, data.html);
@@ -1143,15 +1200,22 @@
     writeReaderLocation('replace');
     syncRouteMetadata();
     persistProgress();
-    renderToc();
+    syncActiveTocLink();
     syncBookMeta();
     const nextPosition = visibleSectionPosition(currentBook, current).position;
     renderSection(readerMode, null, Math.sign(nextPosition - previousPosition));
   }
 
-  function openReader(bookIndex, sectionId = null, { historyMode = 'push', position = null } = {}) {
-    currentBook = books[bookIndex];
-    if (!currentBook) return;
+  async function openReader(bookOrId, sectionId = null, { historyMode = 'push', position = null } = {}) {
+    const resolved = typeof bookOrId === 'string'
+      ? await loadBookManifest(bookOrId)
+      : (Array.isArray(bookOrId?.sections) || bookOrId?.type === 'scan' ? bookOrId : await loadBookManifest(bookOrId?.id));
+    if (!resolved) {
+      showRouteNotice('这本书暂时无法打开，请稍后重试。');
+      return;
+    }
+    bookMetaById[resolved.id] = resolved;
+    currentBook = resolved;
     const saved = readProgress(currentBook);
     const requestedSectionIndex = sectionId && currentBook.type !== 'scan'
       ? currentBook.sections.findIndex((section) => section.id === sectionId)
@@ -1189,12 +1253,12 @@
     shelf.classList.remove('is-hidden');
     document.body.classList.remove('book-open', 'mobile-reader-open', 'mobile-toc-open');
     setMobileChrome(false);
-    const bookIndex = books.indexOf(currentBook);
+    const closedBookId = currentBook?.id;
     currentBook = null;
     renderShelf();
     syncRouteMetadata();
     window.scrollTo({ top: 0, behavior: 'instant' });
-    shelf.querySelector(`[data-book="${bookIndex}"]`)?.focus({ preventScroll: true });
+    if (closedBookId) shelf.querySelector(`[data-book-id="${CSS.escape(closedBookId)}"]`)?.focus({ preventScroll: true });
   }
 
   function htmlToMarkdown(html) {
@@ -1261,7 +1325,13 @@
     return blocks.join('\n\n');
   }
 
-  async function exportBookAsMarkdown(book, button) {
+  async function exportBookAsMarkdown(bookOrMeta, button) {
+    const book = Array.isArray(bookOrMeta?.sections) ? bookOrMeta : await loadBookManifest(bookOrMeta?.id);
+    if (!book) {
+      downloadDialogNote.textContent = '无法加载本书目录，请稍后重试。';
+      downloadDialogNote.hidden = false;
+      return;
+    }
     const entries = readerSectionEntries(book);
     if (!entries.length) {
       downloadDialogNote.textContent = '本书暂无可导出的文本章节。';
@@ -1275,15 +1345,19 @@
     downloadDialogNote.hidden = false;
     try {
       const parts = [`# ${book.title}`, `作者/编者：${book.author}`];
-      for (let i = 0; i < entries.length; i++) {
-        const { section } = entries[i];
-        if (i % 10 === 0 || i === entries.length - 1) {
-          button.textContent = `正在生成（${i + 1} / ${entries.length}）…`;
-        }
-        const rawHtml = await getSectionHtml(section, book);
-        const bodyMd = htmlToMarkdown(rawHtml);
-        parts.push(`## ${section.title}\n\n${bodyMd}`);
+      const sectionMds = new Array(entries.length);
+      const batchSize = 6;
+      let done = 0;
+      for (let start = 0; start < entries.length; start += batchSize) {
+        const slice = entries.slice(start, start + batchSize);
+        await Promise.all(slice.map(async ({ section }, offset) => {
+          const rawHtml = await getSectionHtml(section, book);
+          sectionMds[start + offset] = `## ${section.title}\n\n${htmlToMarkdown(rawHtml)}`;
+          done++;
+        }));
+        button.textContent = `正在生成（${done} / ${entries.length}）…`;
       }
+      parts.push(...sectionMds);
       const filename = `${sanitizeFilename(book.title)}.md`;
       const blob = new Blob([parts.join('\n\n') + '\n'], { type: 'text/markdown;charset=utf-8' });
       const blobUrl = URL.createObjectURL(blob);
@@ -1473,7 +1547,7 @@
     });
   }
   window.addEventListener('popstate', (event) => {
-    if (books.length) applyLocation({ state: event.state });
+    if (shelfBooks.length) applyLocation({ state: event.state });
   });
 
   mobileViewport.addEventListener('click', (event) => {
@@ -1539,7 +1613,10 @@
   });
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
-  bookSearch.addEventListener('input', renderShelf);
+  bookSearch.addEventListener('input', () => {
+    window.clearTimeout(searchDebounceTimer);
+    searchDebounceTimer = window.setTimeout(renderShelf, 120);
+  });
   authorBack.addEventListener('click', () => writeStored(activeBookKey, null));
   authorClearFilters.addEventListener('click', () => {
     bookSearch.value = '';
