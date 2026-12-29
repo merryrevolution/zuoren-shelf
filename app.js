@@ -1389,8 +1389,8 @@
         <div class="download-row">
           <span class="download-row-label">${escapeText(item.label || '全册')}</span>
           <div class="download-row-actions">
-            <a class="download-action" href="${escapeText(item.md)}" download="${escapeText(item.mdName)}">Markdown (.md)<span class="download-size">${escapeText(formatFileSize(item.mdSize))}</span></a>
-            <a class="download-action primary" href="${escapeText(item.pdf)}" download="${escapeText(item.pdfName)}">PDF 版<span class="download-size">${escapeText(formatFileSize(item.pdfSize))}</span></a>
+            <a class="download-action" href="${escapeText(encodeURI(item.md))}" download="${escapeText(item.mdName)}">Markdown (.md)<span class="download-size">${escapeText(formatFileSize(item.mdSize))}</span></a>
+            <a class="download-action primary" href="${escapeText(encodeURI(item.pdf))}" download="${escapeText(item.pdfName)}">PDF 版<span class="download-size">${escapeText(formatFileSize(item.pdfSize))}</span></a>
           </div>
         </div>
       `).join('');
