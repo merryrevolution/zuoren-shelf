@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-25",
+  "version": "2026-12-29",
   "books": {
     "history": [
       {
@@ -31,7 +31,7 @@
         "mdSize": 605485,
         "pdf": "downloads/pdf/jintui-text.pdf",
         "pdfName": "进一步，退两步.pdf",
-        "pdfSize": 2683197
+        "pdfSize": 2684734
       }
     ],
     "zuopai-text": [
@@ -42,7 +42,7 @@
         "mdSize": 334775,
         "pdf": "downloads/pdf/zuopai-text.pdf",
         "pdfName": "共产主义运动中的“左派”幼稚病.pdf",
-        "pdfSize": 2066597
+        "pdfSize": 2068140
       }
     ],
     "huangjin-text": [
@@ -53,7 +53,7 @@
         "mdSize": 765408,
         "pdf": "downloads/pdf/huangjin-text.pdf",
         "pdfName": "黄金海回忆录.pdf",
-        "pdfSize": 6594545
+        "pdfSize": 6599246
       }
     ],
     "qibenyu-text": [
@@ -97,7 +97,7 @@
         "mdSize": 19892659,
         "pdf": "downloads/pdf/maodazhuan-text.pdf",
         "pdfName": "毛泽东大传.pdf",
-        "pdfSize": 37516323
+        "pdfSize": 37530794
       }
     ],
     "global-monopoly-text": [
@@ -119,7 +119,7 @@
         "mdSize": 122796,
         "pdf": "downloads/pdf/keynes-china-crisis.pdf",
         "pdfName": "凯恩斯主义和中国的经济危机.pdf",
-        "pdfSize": 3542329
+        "pdfSize": 3545425
       }
     ],
     "soviet-party-history-vol1": [
@@ -239,7 +239,7 @@
         "mdSize": 840805,
         "pdf": "downloads/pdf/mao-selected-v5.pdf",
         "pdfName": "毛泽东选集·第五卷.pdf",
-        "pdfSize": 3206955
+        "pdfSize": 3212325
       },
       {
         "label": "第六卷",
@@ -248,7 +248,7 @@
         "mdSize": 941400,
         "pdf": "downloads/pdf/mao-selected-v6.pdf",
         "pdfName": "毛泽东选集·第六卷.pdf",
-        "pdfSize": 3594217
+        "pdfSize": 3599251
       },
       {
         "label": "第七卷",
@@ -257,7 +257,7 @@
         "mdSize": 1011717,
         "pdf": "downloads/pdf/mao-selected-v7.pdf",
         "pdfName": "毛泽东选集·第七卷.pdf",
-        "pdfSize": 3891477
+        "pdfSize": 3894681
       }
     ],
     "obtain-authority": [
@@ -334,7 +334,7 @@
         "mdSize": 377972,
         "pdf": "downloads/pdf/zhangchunqiao-letters.pdf",
         "pdfName": "张春桥狱中家书.pdf",
-        "pdfSize": 2606239
+        "pdfSize": 2762782
       }
     ],
     "imperialism": [
@@ -422,7 +422,7 @@
         "mdSize": 671453,
         "pdf": "downloads/pdf/british-working-class.pdf",
         "pdfName": "英国工人阶级状况.pdf",
-        "pdfSize": 2720777
+        "pdfSize": 2759221
       }
     ],
     "political-economy-introduction": [
@@ -433,7 +433,7 @@
         "mdSize": 999857,
         "pdf": "downloads/pdf/political-economy-introduction.pdf",
         "pdfName": "政治经济学概论.pdf",
-        "pdfSize": 3627122
+        "pdfSize": 3630360
       }
     ],
     "economic-accounting-ownership": [
@@ -466,7 +466,7 @@
         "mdSize": 1402590,
         "pdf": "downloads/pdf/german-ideology.pdf",
         "pdfName": "德意志意识形态.pdf",
-        "pdfSize": 4652646
+        "pdfSize": 4655901
       }
     ],
     "class-struggles-france": [
@@ -532,7 +532,7 @@
         "mdSize": 810941,
         "pdf": "downloads/pdf/red-star-over-china.pdf",
         "pdfName": "红星照耀中国.pdf",
-        "pdfSize": 7662914
+        "pdfSize": 7665270
       }
     ],
     "international-movement-course-vol1": [
@@ -669,7 +669,7 @@
         "mdSize": 898768,
         "pdf": "downloads/pdf/route-dispute.pdf",
         "pdfName": "关于国际共产主义运动总路线的论战.pdf",
-        "pdfSize": 3556764
+        "pdfSize": 3560139
       }
     ],
     "new-workers-class-struggle": [
@@ -680,7 +680,7 @@
         "mdSize": 149293,
         "pdf": "downloads/pdf/new-workers-class-struggle.pdf",
         "pdfName": "新时代工人的阶级斗争.pdf",
-        "pdfSize": 2777894
+        "pdfSize": 2781105
       }
     ],
     "workers-revolutionary-philosophy-history": [
@@ -691,7 +691,7 @@
         "mdSize": 246822,
         "pdf": "downloads/pdf/workers-revolutionary-philosophy-history.pdf",
         "pdfName": "中国劳动人民革命哲学史略（讨论稿）.pdf",
-        "pdfSize": 2531161
+        "pdfSize": 2533848
       }
     ],
     "great-retreat": [
@@ -757,7 +757,7 @@
         "mdSize": 365787,
         "pdf": "downloads/pdf/engels-family-origin.pdf",
         "pdfName": "家庭、私有制和国家的起源.pdf",
-        "pdfSize": 1749289
+        "pdfSize": 1783877
       }
     ],
     "lenin-three-sources": [
@@ -823,7 +823,7 @@
         "mdSize": 142414,
         "pdf": "downloads/pdf/mx-lenin-f8b2398751.pdf",
         "pdfName": "论民族自决权.pdf",
-        "pdfSize": 1158641
+        "pdfSize": 1191360
       }
     ],
     "leftist-network-security-guide": [
@@ -889,7 +889,7 @@
         "mdSize": 925342,
         "pdf": "downloads/pdf/socialist-political-economy-shanghai-1976.pdf",
         "pdfName": "社会主义政治经济学（1976年上海版）.pdf",
-        "pdfSize": 4030810
+        "pdfSize": 4036241
       }
     ],
     "stalin-foundations": [
@@ -900,7 +900,7 @@
         "mdSize": 191239,
         "pdf": "downloads/pdf/stalin-foundations.pdf",
         "pdfName": "论列宁主义基础.pdf",
-        "pdfSize": 1239224
+        "pdfSize": 1239570
       }
     ],
     "marx-capital-1": [
@@ -911,7 +911,7 @@
         "mdSize": 1565497,
         "pdf": "downloads/pdf/marx-capital-1.pdf",
         "pdfName": "资本论第一卷.pdf",
-        "pdfSize": 5028355
+        "pdfSize": 5031459
       }
     ],
     "mx-marx-129e8978d1": [
@@ -922,7 +922,7 @@
         "mdSize": 1183720,
         "pdf": "downloads/pdf/mx-marx-129e8978d1.pdf",
         "pdfName": "资本论第二卷.pdf",
-        "pdfSize": 3544196
+        "pdfSize": 3548056
       }
     ],
     "mx-marx-1fa575ca81": [
@@ -933,7 +933,7 @@
         "mdSize": 2146732,
         "pdf": "downloads/pdf/mx-marx-1fa575ca81.pdf",
         "pdfName": "资本论第三卷.pdf",
-        "pdfSize": 5943958
+        "pdfSize": 5949005
       }
     ],
     "stalin-economic-problems": [
