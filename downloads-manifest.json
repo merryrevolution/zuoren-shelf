@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-29",
+  "version": "2026-12-30",
   "books": {
     "history": [
       {
@@ -346,17 +346,6 @@
         "pdf": "downloads/pdf/帝国主义论——帝国主义是资本主义的最高阶段.pdf",
         "pdfName": "帝国主义论——帝国主义是资本主义的最高阶段.pdf",
         "pdfSize": 1482198
-      }
-    ],
-    "german-revolution-1878-1919": [
-      {
-        "label": "全册",
-        "md": "downloads/md/german-revolution-1878-1919.md",
-        "mdName": "德国革命史合集 1878-1919.md",
-        "mdSize": 204389,
-        "pdf": "downloads/pdf/德国革命史合集 1878-1919.pdf",
-        "pdfName": "德国革命史合集 1878-1919.pdf",
-        "pdfSize": 1935155
       }
     ],
     "fanshen": [
