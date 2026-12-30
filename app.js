@@ -1157,11 +1157,25 @@
       requestAnimationFrame(() => {
         if (token !== renderToken || reader.classList.contains('is-hidden')) return;
         restorePosition(mode, saved);
+        const restoredTop = document.scrollingElement.scrollTop;
+        const bookAtRender = currentBook;
+        const sectionAtRender = current;
         rendering = false;
         target.setAttribute('aria-busy', 'false');
         target.focus({ preventScroll: true });
         rememberPosition();
         persistProgress();
+        if (saved && !saved.atStart && document.fonts?.ready && document.fonts.status !== 'loaded') {
+          document.fonts.ready.then(() => {
+            if (token !== renderToken || rendering || currentBook !== bookAtRender || current !== sectionAtRender
+                || readerMode !== mode || reader.classList.contains('is-hidden')
+                || mobileTocPanel.classList.contains('is-open')) return;
+            if (Math.abs(document.scrollingElement.scrollTop - restoredTop) > 6) return;
+            restorePosition(mode, saved);
+            rememberPosition();
+            persistProgress();
+          }).catch(() => {});
+        }
       });
     } catch {
       if (token === renderToken) {
@@ -1223,7 +1237,7 @@
     const requestedIndex = requestedSectionIndex >= 0 ? requestedSectionIndex : saved ? saved.index : 0;
     current = currentBook.type === 'scan' ? requestedIndex : visibleSectionIndex(currentBook, requestedIndex);
     const savedPosition = saved?.index === current ? saved.position : null;
-    lastPosition = position || (requestedSectionIndex >= 0 ? { atStart: true } : savedPosition || { atStart: true });
+    lastPosition = position || savedPosition || { atStart: true };
     rendering = true;
     if (historyMode === 'none') {
       ensureRouteKey();
@@ -1607,11 +1621,21 @@
     }
   });
   function flushProgress() { rememberPosition(); persistProgress(); }
+  function registerFontCacheWorker() {
+    if (!('serviceWorker' in navigator)) return;
+    if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
+    const register = () => navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {});
+    if (document.readyState === 'complete') register();
+    else window.addEventListener('load', register, { once: true });
+  }
   window.addEventListener('pagehide', flushProgress);
+  window.addEventListener('beforeunload', flushProgress);
+  if ('onscrollend' in window) window.addEventListener('scrollend', flushProgress, { passive: true });
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') flushProgress();
   });
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  registerFontCacheWorker();
 
   bookSearch.addEventListener('input', () => {
     window.clearTimeout(searchDebounceTimer);

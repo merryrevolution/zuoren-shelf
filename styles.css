@@ -103,7 +103,7 @@
   --reading-font: "Source Han Serif SC Web", "Source Han Serif SC", "Source Han Serif", "思源宋体", serif;
 }
 :root[data-reading-font="hanyi-shufang"] {
-  --reading-font: "Hanyi Shufang Local First", "Zhaoye FangSong", "字体管家仿宋体", "FangSong", "FangSong_GB2312", "STFangsong", "仿宋", "Noto Serif CJK SC", "Songti SC", serif;
+  --reading-font: "Hanyi Shufang Local First", "字体管家仿宋体", "FangSong", "FangSong_GB2312", "STFangsong", "仿宋", "Noto Serif CJK SC", "Songti SC", serif;
 }
 :root[data-reading-font="fangsong"] {
   --reading-font: "Zhaoye FangSong", "字体管家仿宋体", "FangSong", "FangSong_GB2312", "STFangsong", "仿宋", "Noto Serif CJK SC", "Songti SC", serif;
