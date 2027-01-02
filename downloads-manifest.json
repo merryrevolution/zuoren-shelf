@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-30",
+  "version": "2027-01-02",
   "books": {
     "history": [
       {
@@ -934,6 +934,17 @@
         "pdf": "downloads/pdf/苏联社会主义经济问题.pdf",
         "pdfName": "苏联社会主义经济问题.pdf",
         "pdfSize": 1194192
+      }
+    ],
+    "history-of-social-development": [
+      {
+        "label": "全册",
+        "md": "downloads/md/history-of-social-development.md",
+        "mdName": "社会发展史.md",
+        "mdSize": 692053,
+        "pdf": "downloads/pdf/社会发展史.pdf",
+        "pdfName": "社会发展史.pdf",
+        "pdfSize": 26186910
       }
     ]
   }
